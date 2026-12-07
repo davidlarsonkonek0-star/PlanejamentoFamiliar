@@ -1,0 +1,36 @@
+# --- .NET / Visual Studio ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+
+# --- Java / Dashboard ---
+build/
+target/
+*.class
+
+# --- Segredos (nunca enviar) ---
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.jks
+*.pem
+*.key
+
+# --- Pacotes gerados (pesados, se refazem pelo script) ---
+Docker/distribuicao/*.tar
+Docker/distribuicao/*.zip
+
+# --- Material de terceiros (projeto de aula) ---
+Referencias/
+
+# --- Sistema ---
+Thumbs.db
+.DS_Store
