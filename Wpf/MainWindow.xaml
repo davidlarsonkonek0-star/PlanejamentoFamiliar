@@ -19,9 +19,15 @@
         <DataTemplate DataType="{x:Type vm:MetasViewModel}"><views:MetasView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:CategoriasViewModel}"><views:CategoriasView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:TransferenciasViewModel}"><views:TransferenciasView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GastosCasaViewModel}"><views:GastosCasaView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:FamiliaViewModel}"><views:FamiliaView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ConvitesSolicitacoesViewModel}"><views:ConvitesSolicitacoesView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MembrosPermissoesViewModel}"><views:MembrosPermissoesView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistoricoAuditoriaViewModel}"><views:HistoricoAuditoriaView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:CartoesFaturasViewModel}"><views:CartoesFaturasView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:PlanejamentoViewModel}"><views:PlanejamentoView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:RelatoriosViewModel}"><views:RelatoriosView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MeuPerfilViewModel}"><views:MeuPerfilView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:ConfiguracoesViewModel}"><views:ConfiguracoesView/></DataTemplate>
         <!-- Menu agrupado por área (base comum, Casa, Planejamento, Você) -->
         <CollectionViewSource x:Key="MenuAgrupado" Source="{Binding Menu}">

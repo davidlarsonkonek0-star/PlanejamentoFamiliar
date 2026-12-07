@@ -1,88 +1,54 @@
-
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using PlanejamentoFamiliar.Wpf.Api;
 using PlanejamentoFamiliar.Wpf.Commands;
 
-namespace PlanejamentoFamiliar.Wpf.ViewModels
+namespace PlanejamentoFamiliar.Wpf.ViewModels;
+
+/// <summary>Tela Histórico (RF-27): eventos de mudança, exclusão, permissão, estorno e correção do escopo atual.</summary>
+public class HistoricoAuditoriaViewModel : ViewModelBase, IPagina
 {
-    public class HistoricoAuditoriaViewModel : INotifyPropertyChanged
+    private const int Lote = 50;
+    private List<EventoAuditoria> _todos = [];
+    private List<EventoAuditoria> _lista = [];
+    private EventoAuditoria? _selecionado;
+    private string _subtitulo = "", _filtro = "";
+    private bool _temMais;
+
+    public string Subtitulo { get => _subtitulo; set => Definir(ref _subtitulo, value); }
+    public List<EventoAuditoria> Lista { get => _lista; set => Definir(ref _lista, value); }
+    public EventoAuditoria? Selecionado { get => _selecionado; set { if (Definir(ref _selecionado, value)) Avisar(nameof(Detalhes)); } }
+    public string Detalhes => Selecionado?.DetalhesJson ?? "Selecione um evento para ver os detalhes.";
+    public string Total => _todos.Count.ToString();
+    public bool TemMais { get => _temMais; set => Definir(ref _temMais, value); }
+
+    public string Filtro
     {
-        private string usuarioSelecionado = "Todos os usuários";
-        private string tipoSelecionado = "Todos os tipos";
-        private string periodoSelecionado = "Últimos 30 dias";
-        private string mensagem = string.Empty;
-
-        public string UsuarioSelecionado
-        {
-            get => usuarioSelecionado;
-            set
-            {
-                usuarioSelecionado = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string TipoSelecionado
-        {
-            get => tipoSelecionado;
-            set
-            {
-                tipoSelecionado = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string PeriodoSelecionado
-        {
-            get => periodoSelecionado;
-            set
-            {
-                periodoSelecionado = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string Mensagem
-        {
-            get => mensagem;
-            set
-            {
-                mensagem = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public int TotalAtividades => 128;
-        public int AlteracoesRealizadas => 46;
-        public int ExclusoesRegistradas => 7;
-
-        public string RegistroTitulo => "Exemplo de alteração registrada";
-        public string RegistroTipo => "Lançamento financeiro";
-        public string RegistroResponsavel => "Ana Silva";
-        public string RegistroOperacao => "Alteração de valor";
-        public string ValorAnterior => "R$ 150,00";
-        public string ValorAtualizado => "R$ 180,00";
-
-        public RelayCommand FiltrarCommand { get; }
-
-        public HistoricoAuditoriaViewModel()
-        {
-            FiltrarCommand = new RelayCommand(Filtrar);
-        }
-
-        private void Filtrar()
-        {
-            Mensagem = "Os filtros foram selecionados. A consulta ao histórico ainda não foi integrada ao banco de dados.";
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(
-            [CallerMemberName] string propriedade = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propriedade));
-        }
+        get => _filtro;
+        set { if (Definir(ref _filtro, value)) Filtrar(); }
     }
+
+    public AsyncRelayCommand CarregarMaisCommand { get; }
+
+    public HistoricoAuditoriaViewModel() => CarregarMaisCommand = new AsyncRelayCommand(() => Ui.Executar(BuscarAsync), () => TemMais);
+
+    public async Task CarregarAsync()
+    {
+        Subtitulo = Sessao.Escopo.EhFamilia ? $"O que mudou na Casa · {Sessao.Escopo.Nome}" : "O que mudou nas suas contas pessoais";
+        _todos = [];
+        await BuscarAsync();
+    }
+
+    private async Task BuscarAsync()
+    {
+        var familia = Sessao.Escopo.FamiliaId is { } id ? $"&familiaId={id}" : "";
+        var lote = await Sessao.Api.ListarAsync<EventoAuditoria>($"auditoria?offset={_todos.Count}&limit={Lote}{familia}");
+        _todos.AddRange(lote);
+        TemMais = lote.Count == Lote;
+        Avisar(nameof(Total));
+        Filtrar();
+    }
+
+    private void Filtrar() => Lista = string.IsNullOrWhiteSpace(Filtro)
+        ? [.. _todos]
+        : _todos.Where(e => e.Acao.Contains(Filtro.Trim(), StringComparison.OrdinalIgnoreCase)
+                         || e.DetalhesJson.Contains(Filtro.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
 }

@@ -1,156 +1,76 @@
-
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using PlanejamentoFamiliar.Wpf.Api;
 using PlanejamentoFamiliar.Wpf.Commands;
 
-namespace PlanejamentoFamiliar.Wpf.ViewModels
+namespace PlanejamentoFamiliar.Wpf.ViewModels;
+
+/// <summary>
+/// Tela Meu perfil (RF-29): nome e apelido que a família vê, dispositivos conectados
+/// e sessões abertas, com revogação.
+/// </summary>
+public class MeuPerfilViewModel : ViewModelBase, IPagina
 {
-    public class MeuPerfilViewModel : INotifyPropertyChanged
+    private string _nome = "", _apelido = "", _email = "";
+    private long _revisao;
+    private List<Dispositivo> _dispositivos = [];
+    private List<SessaoAcesso> _sessoes = [];
+    private Dispositivo? _dispositivo;
+    private SessaoAcesso? _sessao;
+
+    public string Email { get => _email; set => Definir(ref _email, value); }
+    public string Nome { get => _nome; set { if (Definir(ref _nome, value)) Avisar(nameof(Iniciais)); } }
+    public string Apelido { get => _apelido; set => Definir(ref _apelido, value); }
+    public string Iniciais => string.Concat((string.IsNullOrWhiteSpace(Nome) ? Email : Nome)
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0])));
+    public List<Dispositivo> Dispositivos { get => _dispositivos; set => Definir(ref _dispositivos, value); }
+    public List<SessaoAcesso> Sessoes { get => _sessoes; set => Definir(ref _sessoes, value); }
+    public Dispositivo? Dispositivo { get => _dispositivo; set => Definir(ref _dispositivo, value); }
+    public SessaoAcesso? SessaoSelecionada { get => _sessao; set => Definir(ref _sessao, value); }
+
+    public AsyncRelayCommand SalvarCommand { get; }
+    public AsyncRelayCommand RevogarDispositivoCommand { get; }
+    public AsyncRelayCommand RevogarSessaoCommand { get; }
+
+    public MeuPerfilViewModel()
     {
-        private string nome = "Usuário Exemplo";
-        private string email = "usuario@email.com";
-        private string telefone = "(00) 00000-0000";
+        SalvarCommand = new AsyncRelayCommand(SalvarAsync);
+        RevogarDispositivoCommand = new AsyncRelayCommand(RevogarDispositivoAsync, () => Dispositivo is { RevogadoEm: null });
+        RevogarSessaoCommand = new AsyncRelayCommand(RevogarSessaoAsync, () => SessaoSelecionada is { Situacao: "Ativa" });
+    }
 
-        private string senhaAtual = string.Empty;
-        private string novaSenha = string.Empty;
-        private string confirmarNovaSenha = string.Empty;
+    public async Task CarregarAsync()
+    {
+        Email = Sessao.Usuario?.Email ?? "";
+        var perfil = await Sessao.Api.GetAsync<Perfil>("me/perfil");
+        Nome = perfil.Nome ?? "";
+        Apelido = perfil.Apelido ?? "";
+        _revisao = perfil.Revision;
+        var acessos = await Sessao.Api.GetAsync<Acessos>("me/dispositivos");
+        Dispositivos = acessos.Dispositivos.Itens;
+        Sessoes = acessos.Sessoes.Itens.OrderByDescending(s => s.CriadaEm).ToList();
+    }
 
-        private string mensagem = string.Empty;
-
-        public string Nome
-        {
-            get => nome;
-            set
+    private async Task SalvarAsync()
+    {
+        if (await Ui.Executar(() => Sessao.Api.PutAsync("me/perfil", new
             {
-                nome = value;
-                OnPropertyChanged();
-            }
-        }
+                nome = string.IsNullOrWhiteSpace(Nome) ? null : Nome.Trim(),
+                apelido = string.IsNullOrWhiteSpace(Apelido) ? null : Apelido.Trim(),
+                expectedRevision = _revisao
+            }), null, "Perfil salvo."))
+            await Ui.Executar(CarregarAsync);
+    }
 
-        public string Email
-        {
-            get => email;
-            set
-            {
-                email = value;
-                OnPropertyChanged();
-            }
-        }
+    private async Task RevogarDispositivoAsync()
+    {
+        if (Dispositivo is not { } d || !Ui.Confirmar($"Desconectar \"{d.Nome}\"? Ele precisará entrar de novo.")) return;
+        if (await Ui.Executar(() => Sessao.Api.PostAsync($"me/dispositivos/{d.Id}/revogar", null), null, "Dispositivo desconectado."))
+            await Ui.Executar(CarregarAsync);
+    }
 
-        public string Telefone
-        {
-            get => telefone;
-            set
-            {
-                telefone = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string SenhaAtual
-        {
-            get => senhaAtual;
-            set
-            {
-                senhaAtual = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string NovaSenha
-        {
-            get => novaSenha;
-            set
-            {
-                novaSenha = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string ConfirmarNovaSenha
-        {
-            get => confirmarNovaSenha;
-            set
-            {
-                confirmarNovaSenha = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string Mensagem
-        {
-            get => mensagem;
-            set
-            {
-                mensagem = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string IdentificadorUsuario => "USR-00001";
-        public string DataCadastro => "05/12/2026";
-        public string StatusConta => "Ativa";
-
-        public RelayCommand SalvarAlteracoesCommand { get; }
-        public RelayCommand AlterarSenhaCommand { get; }
-        public RelayCommand AlterarFotoCommand { get; }
-
-        public MeuPerfilViewModel()
-        {
-            SalvarAlteracoesCommand =
-                new RelayCommand(SalvarAlteracoes);
-
-            AlterarSenhaCommand =
-                new RelayCommand(AlterarSenha);
-
-            AlterarFotoCommand =
-                new RelayCommand(AlterarFoto);
-        }
-
-        private void SalvarAlteracoes()
-        {
-            if (string.IsNullOrWhiteSpace(Nome) ||
-                string.IsNullOrWhiteSpace(Email))
-            {
-                Mensagem = "Preencha o nome e o e-mail.";
-                return;
-            }
-
-            Mensagem = "Alterações do perfil ainda não foram salvas no banco de dados.";
-        }
-
-        private void AlterarSenha()
-        {
-            if (string.IsNullOrWhiteSpace(SenhaAtual) ||
-                string.IsNullOrWhiteSpace(NovaSenha) ||
-                string.IsNullOrWhiteSpace(ConfirmarNovaSenha))
-            {
-                Mensagem = "Preencha todos os campos de senha.";
-                return;
-            }
-
-            if (NovaSenha != ConfirmarNovaSenha)
-            {
-                Mensagem = "A nova senha e a confirmação não coincidem.";
-                return;
-            }
-
-            Mensagem = "A alteração de senha ainda não foi integrada ao sistema de autenticação.";
-        }
-
-        private void AlterarFoto()
-        {
-            Mensagem = "Alteração de foto ainda não implementada.";
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(
-            [CallerMemberName] string propriedade = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propriedade));
-        }
+    private async Task RevogarSessaoAsync()
+    {
+        if (SessaoSelecionada is not { } s || !Ui.Confirmar("Encerrar esta sessão?")) return;
+        if (await Ui.Executar(() => Sessao.Api.PostAsync($"me/sessoes/{s.Id}/revogar", null), null, "Sessão encerrada."))
+            await Ui.Executar(CarregarAsync);
     }
 }

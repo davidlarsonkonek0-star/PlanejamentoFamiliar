@@ -42,14 +42,18 @@ public class LancamentosViewModel : ViewModelBase, IPagina
             Avisar(nameof(TemSelecionado));
             NovoValor = value is null ? "" : Dinheiro.Formatar(value.ValorCentavos).Replace("R$", "").Trim();
             NovaObservacao = value?.Observacao ?? "";
+            _ = Ui.Executar(CarregarComentariosAsync);
         }
     }
 
-    // ---------- Detalhe do selecionado: correção (RF-07) ----------
-    private string _novoValor = "", _novaObservacao = "";
+    // ---------- Detalhe do selecionado: correção (RF-07) e comentários (RF-22) ----------
+    private string _novoValor = "", _novaObservacao = "", _comentario = "";
+    private List<Comentario> _comentarios = [];
     public bool TemSelecionado => Selecionado is not null;
     public string NovoValor { get => _novoValor; set => Definir(ref _novoValor, value); }
     public string NovaObservacao { get => _novaObservacao; set => Definir(ref _novaObservacao, value); }
+    public string Comentario { get => _comentario; set => Definir(ref _comentario, value); }
+    public List<Comentario> Comentarios { get => _comentarios; set => Definir(ref _comentarios, value); }
     public string Valor { get => _valor; set => Definir(ref _valor, value); }
     public string Observacao { get => _observacao; set => Definir(ref _observacao, value); }
     public string Busca { get => _busca; set => Definir(ref _busca, value); }
@@ -68,6 +72,7 @@ public class LancamentosViewModel : ViewModelBase, IPagina
     public AsyncRelayCommand ExcluirCommand { get; }
     public AsyncRelayCommand NovaCategoriaCommand { get; }
     public AsyncRelayCommand CorrigirCommand { get; }
+    public AsyncRelayCommand ComentarCommand { get; }
 
     private string Caminho => Sessao.Escopo.Caminho;
 
@@ -79,6 +84,7 @@ public class LancamentosViewModel : ViewModelBase, IPagina
         ExcluirCommand = new AsyncRelayCommand(ExcluirAsync, () => Selecionado is not null);
         NovaCategoriaCommand = new AsyncRelayCommand(NovaCategoriaAsync);
         CorrigirCommand = new AsyncRelayCommand(CorrigirAsync, () => Selecionado is not null);
+        ComentarCommand = new AsyncRelayCommand(ComentarAsync, () => Selecionado is not null);
     }
 
     public async Task CarregarAsync()
@@ -159,6 +165,12 @@ public class LancamentosViewModel : ViewModelBase, IPagina
         }
     }
 
+    private async Task CarregarComentariosAsync()
+    {
+        Comentarios = Selecionado is { } l ? await Sessao.Api.ListarAsync<Comentario>($"lancamentos/{l.Id}/comentarios") : [];
+        foreach (var c in Comentarios) c.Autor = c.AutorId == Sessao.Usuario?.Id ? "Você" : c.AutorId.ToString()[..8];
+    }
+
     private async Task CorrigirAsync()
     {
         if (Selecionado is not { } l || Ui.CentavosDe(NovoValor, "Valor") is not { } valor) return;
@@ -168,5 +180,15 @@ public class LancamentosViewModel : ViewModelBase, IPagina
                 expectedRevision = l.Revision
             }), null, "Lançamento corrigido. A versão anterior fica no Histórico."))
             await Ui.Executar(CarregarAsync);
+    }
+
+    private async Task ComentarAsync()
+    {
+        if (Selecionado is not { } l || !Ui.Exigir(Comentario, "Comentário")) return;
+        if (await Ui.Executar(() => Sessao.Api.PostAsync($"lancamentos/{l.Id}/comentarios", new { texto = Comentario.Trim() })))
+        {
+            Comentario = "";
+            await Ui.Executar(CarregarComentariosAsync);
+        }
     }
 }
