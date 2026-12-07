@@ -1,24 +1,20 @@
-﻿using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace PlanejamentoFamiliar.Wpf
+namespace PlanejamentoFamiliar.Wpf;
+
+/// <summary>
+/// Só a parte visual. Tudo (login, menu, carteira, tema) fica no MainViewModel,
+/// que é criado no próprio XAML (Window.DataContext).
+/// </summary>
+public partial class MainWindow : Window
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        // Detalhe só de tela: começa com o cursor no campo certo.
+        // Mantém a página aberta visível no menu (ele rola quando a janela é baixa).
+        MenuLateral.SelectionChanged += (_, _) => { if (MenuLateral.SelectedItem is { } item) MenuLateral.ScrollIntoView(item); };
+        Loaded += (_, _) => (string.IsNullOrEmpty(CampoEmail.Text) ? (Control)CampoEmail : CampoSenha).Focus();
     }
 }

@@ -11,7 +11,7 @@ Aplicativo para organizar o dinheiro da pessoa e da família: contas, lançament
 | `ApiNode` | API em Node:Confere o login (JWT) e repassa para a API .NET. |
 | `Docker` | Sobe o banco e as duas APIs juntos. |
 | `Android` | App Android (Kotlin) Luminous Wallet. Fala com a ApiNode usando JWT. |
-| `Wpf` | App de Windows (WPF, .NET 10) do Planejamento Familiar. |
+| `Wpf` | App de Windows (WPF, .NET 10, MVVM) Luminous Wallet. Fala com a ApiNode usando JWT. |
 
 ## Como funciona
 
@@ -38,3 +38,13 @@ Para testar no emulador, com o Docker ligado, rode na pasta `Android`:
 ```
 
 `10.0.2.2` é o endereço do seu PC visto de dentro do emulador. Mais detalhes em `Android/LEIA-ME.md`.
+
+## App desktop (WPF)
+
+O app de Windows (`Wpf/`) junta o app desktop Luminous com as telas e o modelo de domínio do David, no padrão MVVM. Com o Docker ligado, rode na pasta `Wpf`:
+
+```powershell
+dotnet run --project Wpf.csproj
+```
+
+O menu separa a base comum, a Casa (Trabalho A) e o Planejamento (Trabalho B). Em `Wpf/LEIA-ME.md` há a tabela de cada requisito com a tela e os arquivos.

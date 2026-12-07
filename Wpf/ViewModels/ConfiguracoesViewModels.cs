@@ -1,160 +1,53 @@
-
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using PlanejamentoFamiliar.Wpf.Api;
 using PlanejamentoFamiliar.Wpf.Commands;
 
-namespace PlanejamentoFamiliar.Wpf.ViewModels
+namespace PlanejamentoFamiliar.Wpf.ViewModels;
+
+public sealed record OpcaoEscala(string Texto, double Valor)
 {
-    public class ConfiguracoesViewModel : INotifyPropertyChanged
+    public override string ToString() => Texto;
+}
+
+/// <summary>
+/// Tela Configurações (RF-25 no desktop): tema, alto contraste, fonte ampliável e servidor da API.
+/// O foco por teclado já vem nos estilos (Tab percorre tudo e o campo focado fica destacado).
+/// </summary>
+public class ConfiguracoesViewModel : ViewModelBase, IPagina
+{
+    private readonly MainViewModel _principal;
+    private string _urlApi = Sessao.Config.UrlApi;
+
+    public static IReadOnlyList<OpcaoEscala> Escalas { get; } = [new("Normal", 1), new("Grande", 1.15), new("Maior", 1.3)];
+
+    public ConfiguracoesViewModel(MainViewModel principal)
     {
-        private string idiomaSelecionado = "Português (Brasil)";
-        private string moedaSelecionada = "Real brasileiro (BRL)";
-        private string formatoDataSelecionado = "DD/MM/AAAA";
-        private string tempoSessaoSelecionado = "30 minutos";
+        _principal = principal;
+        TestarCommand = new AsyncRelayCommand(TestarAsync);
+    }
 
-        private bool notificacaoVencimento = true;
-        private bool notificacaoMovimentacoes = true;
-        private bool notificacaoConvites = true;
-        private bool notificacaoMetas = true;
+    public bool TemaEscuro { get => _principal.TemaEscuro; set { _principal.TemaEscuro = value; Avisar(); } }
+    public bool AltoContraste { get => _principal.AltoContraste; set { _principal.AltoContraste = value; Avisar(); } }
 
-        private bool exibirInformacoesFinanceiras = true;
-        private bool confirmarOperacoes = true;
+    public OpcaoEscala Escala
+    {
+        get => Escalas.FirstOrDefault(e => Math.Abs(e.Valor - _principal.Escala) < 0.01) ?? Escalas[0];
+        set { _principal.Escala = value.Valor; Avisar(); }
+    }
 
-        private string mensagem = string.Empty;
+    public string UrlApi { get => _urlApi; set => Definir(ref _urlApi, value); }
+    public string Versao => $"Luminous Wallet Desktop {typeof(App).Assembly.GetName().Version?.ToString(3)}";
+    public AsyncRelayCommand TestarCommand { get; }
 
-        public string IdiomaSelecionado
+    public Task CarregarAsync() => Task.CompletedTask;
+
+    private async Task TestarAsync()
+    {
+        var api = new ApiClient(UrlApi);
+        if (await Ui.Executar(() => api.GetAsync<System.Text.Json.JsonElement>("saude")))
         {
-            get => idiomaSelecionado;
-            set
-            {
-                idiomaSelecionado = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string MoedaSelecionada
-        {
-            get => moedaSelecionada;
-            set
-            {
-                moedaSelecionada = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string FormatoDataSelecionado
-        {
-            get => formatoDataSelecionado;
-            set
-            {
-                formatoDataSelecionado = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string TempoSessaoSelecionado
-        {
-            get => tempoSessaoSelecionado;
-            set
-            {
-                tempoSessaoSelecionado = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public bool NotificacaoVencimento
-        {
-            get => notificacaoVencimento;
-            set
-            {
-                notificacaoVencimento = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public bool NotificacaoMovimentacoes
-        {
-            get => notificacaoMovimentacoes;
-            set
-            {
-                notificacaoMovimentacoes = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public bool NotificacaoConvites
-        {
-            get => notificacaoConvites;
-            set
-            {
-                notificacaoConvites = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public bool NotificacaoMetas
-        {
-            get => notificacaoMetas;
-            set
-            {
-                notificacaoMetas = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public bool ExibirInformacoesFinanceiras
-        {
-            get => exibirInformacoesFinanceiras;
-            set
-            {
-                exibirInformacoesFinanceiras = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public bool ConfirmarOperacoes
-        {
-            get => confirmarOperacoes;
-            set
-            {
-                confirmarOperacoes = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string Mensagem
-        {
-            get => mensagem;
-            set
-            {
-                mensagem = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public string VersaoSistema => "1.0.0";
-
-        public RelayCommand SalvarConfiguracoesCommand { get; }
-
-        public ConfiguracoesViewModel()
-        {
-            SalvarConfiguracoesCommand =
-                new RelayCommand(SalvarConfiguracoes);
-        }
-
-        private void SalvarConfiguracoes()
-        {
-            Mensagem = "Configurações selecionadas. O armazenamento permanente ainda não foi integrado ao banco de dados.";
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(
-            [CallerMemberName] string propriedade = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propriedade));
+            Sessao.Config.UrlApi = UrlApi.Trim();
+            Sessao.Config.Salvar();
+            Ui.Mensagem("A API respondeu. O novo endereço vale a partir do próximo login.");
         }
     }
 }

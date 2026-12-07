@@ -1,0 +1,45 @@
+<UserControl x:Class="PlanejamentoFamiliar.Wpf.Views.TransferenciasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Transferências" Style="{StaticResource TituloPagina}"/>
+        <TextBlock Text="{Binding Subtitulo}" Style="{StaticResource Legenda}" Margin="0,0,0,20"/>
+
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel><Label Content="De" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Origem}"/><ComboBox x:Name="Origem" ItemsSource="{Binding Contas}" SelectedItem="{Binding Origem}"/></StackPanel>
+                    <StackPanel Grid.Column="2"><Label Content="Para" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Destino}"/><ComboBox x:Name="Destino" ItemsSource="{Binding Contas}" SelectedItem="{Binding Destino}"/></StackPanel>
+                </Grid>
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel><Label Content="Valor (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Valor}"/><TextBox x:Name="Valor" Text="{Binding Valor, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <StackPanel Grid.Column="2"><Label Content="Taxa (opcional)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Taxa}"/><TextBox x:Name="Taxa" Text="{Binding Taxa, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <StackPanel Grid.Column="4"><Label Content="Data" Style="{StaticResource Rotulo}" Target="{Binding ElementName=DataT}"/><DatePicker x:Name="DataT" SelectedDate="{Binding Data}"/></StackPanel>
+                    <Button Grid.Column="6" Content="Ver prévia" Style="{StaticResource BotaoSuave}" VerticalAlignment="Bottom" Command="{Binding PreviaCommand}"/>
+                </Grid>
+                <Border Background="{DynamicResource SoftAccent}" CornerRadius="8" Padding="14,10" Margin="0,14,0,0">
+                    <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Ink}" FontWeight="SemiBold">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="{Binding Previa}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Previa}" Value="">
+                                        <Setter Property="Text" Value="Clique em &quot;Ver prévia&quot; para conferir quanto vai sair da conta, com a taxa."/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+                <Button Content="Transferir" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Left" Margin="0,12,0,0" Command="{Binding TransferirCommand}"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
