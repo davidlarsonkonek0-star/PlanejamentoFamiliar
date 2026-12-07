@@ -1,0 +1,98 @@
+<UserControl x:Class="PlanejamentoFamiliar.Wpf.Views.MetasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Metas e orçamentos" Style="{StaticResource TituloPagina}"/>
+        <TextBlock Text="{Binding Subtitulo}" Style="{StaticResource Legenda}" Margin="0,0,0,20"/>
+
+        <!-- Metas -->
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="Metas" Style="{StaticResource TituloSecao}"/>
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <Label Content="Nome da meta" Style="{StaticResource Rotulo}" Target="{Binding ElementName=NomeMeta}"/>
+                        <TextBox x:Name="NomeMeta" Text="{Binding NomeMeta, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Quanto quer juntar (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=AlvoMeta}"/>
+                        <TextBox x:Name="AlvoMeta" Text="{Binding AlvoMeta, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <Label Content="Até quando" Style="{StaticResource Rotulo}" Target="{Binding ElementName=DataMeta}"/>
+                        <DatePicker x:Name="DataMeta" SelectedDate="{Binding DataMeta}"/>
+                    </StackPanel>
+                    <Button Grid.Column="6" Content="Criar meta" Style="{StaticResource BotaoPrimario}"
+                            VerticalAlignment="Bottom" Command="{Binding CriarMetaCommand}"/>
+                </Grid>
+                <DataGrid ItemsSource="{Binding Metas}" SelectedItem="{Binding MetaSelecionada}" MaxHeight="300">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Meta" Binding="{Binding Nome}" Width="*"/>
+                        <DataGridTextColumn Header="Guardado" Binding="{Binding Guardado}" Width="130"/>
+                        <DataGridTextColumn Header="Alvo" Binding="{Binding Alvo}" Width="130"/>
+                        <DataGridTemplateColumn Header="Progresso" Width="170">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <ProgressBar Value="{Binding Progresso, Mode=OneWay}" Maximum="100" Height="16"
+                                                     Foreground="{DynamicResource Accent}" Background="{DynamicResource SurfaceAlt}"/>
+                                        <TextBlock Text="{Binding ProgressoTexto}" HorizontalAlignment="Center" FontSize="11"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Prazo" Binding="{Binding Prazo}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <TextBlock Text="Guardar na meta selecionada:" Style="{StaticResource Legenda}" VerticalAlignment="Center"/>
+                    <TextBox Width="130" Margin="10,0" Text="{Binding ValorAporte, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Button Content="Guardar" Style="{StaticResource BotaoSuave}" Command="{Binding AporteCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Orçamentos -->
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="{Binding TituloOrcamento}" Style="{StaticResource TituloSecao}"/>
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <Label Content="Categoria de despesa" Style="{StaticResource Rotulo}" Target="{Binding ElementName=CategoriaOrcamento}"/>
+                        <ComboBox x:Name="CategoriaOrcamento" ItemsSource="{Binding Categorias}" SelectedItem="{Binding Categoria}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Limite no mês (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=LimiteOrcamento}"/>
+                        <TextBox x:Name="LimiteOrcamento" Text="{Binding Limite, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <Button Grid.Column="4" Content="Salvar limite" Style="{StaticResource BotaoPrimario}"
+                            VerticalAlignment="Bottom" Command="{Binding OrcamentoCommand}"/>
+                </Grid>
+                <DataGrid ItemsSource="{Binding Orcamentos}" MaxHeight="300">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Categoria" Binding="{Binding Categoria}" Width="*"/>
+                        <DataGridTextColumn Header="Gasto" Binding="{Binding Gasto}" Width="130"/>
+                        <DataGridTextColumn Header="Limite" Binding="{Binding Limite}" Width="130"/>
+                        <DataGridTextColumn Header="Situação" Binding="{Binding Aviso}" Width="190"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

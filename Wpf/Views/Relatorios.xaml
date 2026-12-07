@@ -1,0 +1,69 @@
+<UserControl x:Class="PlanejamentoFamiliar.Wpf.Views.RelatoriosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Relatórios e dados" Style="{StaticResource TituloPagina}"/>
+        <TextBlock Text="{Binding Subtitulo}" Style="{StaticResource Legenda}" Margin="0,0,0,20"/>
+
+        <Border Style="{StaticResource Cartao}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel><Label Content="Período" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Periodo}"/><ComboBox x:Name="Periodo" ItemsSource="{Binding Periodos}" SelectedItem="{Binding Periodo}"/></StackPanel>
+                <StackPanel Grid.Column="2"><Label Content="Olhar por" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Criterio}"/><ComboBox x:Name="Criterio" ItemsSource="{Binding Criterios}" SelectedItem="{Binding Criterio}"/></StackPanel>
+                <Button Grid.Column="4" Content="Salvar PDF" Style="{StaticResource BotaoPrimario}" VerticalAlignment="Bottom" Command="{Binding PdfCommand}"/>
+            </Grid>
+        </Border>
+
+        <UniformGrid Columns="4" Margin="-7,0">
+            <Border Style="{StaticResource Cartao}" Margin="7,0,7,14">
+                <StackPanel><TextBlock Text="Receitas" Style="{StaticResource Legenda}"/><TextBlock Text="{Binding Receitas}" Style="{StaticResource Valor}" Foreground="{DynamicResource Accent}"/></StackPanel>
+            </Border>
+            <Border Style="{StaticResource Cartao}" Margin="7,0,7,14">
+                <StackPanel><TextBlock Text="Despesas" Style="{StaticResource Legenda}"/><TextBlock Text="{Binding Despesas}" Style="{StaticResource Valor}" Foreground="{DynamicResource Danger}"/></StackPanel>
+            </Border>
+            <Border Style="{StaticResource Cartao}" Margin="7,0,7,14">
+                <StackPanel><TextBlock Text="Sobrou" Style="{StaticResource Legenda}"/><TextBlock Text="{Binding Saldo}" Style="{StaticResource Valor}"/></StackPanel>
+            </Border>
+            <Border Style="{StaticResource Cartao}" Margin="7,0,7,14">
+                <StackPanel><TextBlock Text="Taxa de poupança" Style="{StaticResource Legenda}"/><TextBlock Text="{Binding TaxaPoupanca}" Style="{StaticResource Valor}"/></StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="Detalhes" Style="{StaticResource TituloSecao}"/>
+                <TextBlock Text="{Binding Comparativo}" Foreground="{DynamicResource Ink}" FontWeight="SemiBold" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                <UniformGrid Columns="2">
+                    <TextBlock Style="{StaticResource Legenda}"><Run Text="Faturas de cartão pagas:"/> <Run Text="{Binding Faturas, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Style="{StaticResource Legenda}"><Run Text="Juros, encargos e taxas:"/> <Run Text="{Binding Encargos, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Style="{StaticResource Legenda}" Margin="0,6,0,0"><Run Text="Reembolsos recebidos:"/> <Run Text="{Binding ReembolsosRecebidos, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Style="{StaticResource Legenda}" Margin="0,6,0,0"><Run Text="Reembolsos pagos:"/> <Run Text="{Binding ReembolsosPagos, Mode=OneWay}"/></TextBlock>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="Seus dados" Style="{StaticResource TituloSecao}"/>
+                <TextBlock Style="{StaticResource Legenda}" Margin="0,0,0,10"
+                           Text="Planilha (CSV) serve para trocar dados com outros apps. Para guardar tudo com segurança use o backup criptografado."/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel><Label Content="Conta pessoal" Style="{StaticResource Rotulo}" Target="{Binding ElementName=ContaDados}"/><ComboBox x:Name="ContaDados" ItemsSource="{Binding Contas}" SelectedItem="{Binding Conta}"/></StackPanel>
+                    <StackPanel Grid.Column="2"><Label Content="Senha do backup" Style="{StaticResource Rotulo}" Target="{Binding ElementName=SenhaBackup}"/><TextBox x:Name="SenhaBackup" Text="{Binding SenhaBackup, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                </Grid>
+                <WrapPanel Margin="0,12,0,0">
+                    <Button Content="Exportar CSV" Style="{StaticResource BotaoSuave}" Margin="0,0,8,0" Command="{Binding ExportarCsvCommand}"/>
+                    <Button Content="Importar CSV" Style="{StaticResource BotaoSuave}" Margin="0,0,20,0" Command="{Binding ImportarCsvCommand}"/>
+                    <Button Content="Criar backup" Style="{StaticResource BotaoPrimario}" Margin="0,0,8,0" Command="{Binding BackupCommand}"/>
+                    <Button Content="Restaurar backup" Style="{StaticResource BotaoPerigo}" Command="{Binding RestaurarCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

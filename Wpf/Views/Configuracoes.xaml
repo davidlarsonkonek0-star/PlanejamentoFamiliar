@@ -1,0 +1,33 @@
+<UserControl x:Class="PlanejamentoFamiliar.Wpf.Views.ConfiguracoesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Configurações" Style="{StaticResource TituloPagina}"/>
+        <TextBlock Text="Aparência, acessibilidade e conexão" Style="{StaticResource Legenda}" Margin="0,0,0,20"/>
+
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="Aparência e acessibilidade" Style="{StaticResource TituloSecao}"/>
+                <CheckBox Content="Tema escuro" IsChecked="{Binding TemaEscuro}" Foreground="{DynamicResource Ink}" Margin="0,0,0,10"/>
+                <CheckBox Content="Alto contraste (fundo preto, texto branco)" IsChecked="{Binding AltoContraste}" Foreground="{DynamicResource Ink}" Margin="0,0,0,14"/>
+                <Label Content="Tamanho do texto e das telas" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Escala}"/>
+                <ComboBox x:Name="Escala" Width="220" HorizontalAlignment="Left" ItemsSource="{Binding Escalas}" SelectedItem="{Binding Escala}"/>
+                <TextBlock Style="{StaticResource Legenda}" Margin="0,12,0,0"
+                           Text="Dá para usar tudo pelo teclado: Tab avança, Shift+Tab volta, Enter confirma e Alt mostra os atalhos dos campos."/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Cartao}">
+            <StackPanel>
+                <TextBlock Text="Servidor" Style="{StaticResource TituloSecao}"/>
+                <Label Content="Endereço da API" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Url}"/>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Testar e salvar" Style="{StaticResource BotaoSuave}" Margin="10,0,0,0" Command="{Binding TestarCommand}"/>
+                    <TextBox x:Name="Url" Text="{Binding UrlApi, UpdateSourceTrigger=PropertyChanged}"/>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="{Binding Versao}" Style="{StaticResource Legenda}"/>
+    </StackPanel>
+</UserControl>
