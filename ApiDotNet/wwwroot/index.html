@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13382d">
+  <title>Luminous Wallet</title>
+  <link rel="stylesheet" href="/wallet.css">
+  <script type="module" src="/wallet.js"></script>
+</head>
+<body>
+  <a class="skip" id="skip" href="#principal" hidden>Ir para o conteúdo</a>
+  <main id="startup" class="startup" aria-live="polite">Carregando Luminous Wallet…</main>
+  <main id="auth" class="auth" hidden>
+    <section class="auth-form">
+      <div class="auth-inner">
+        <div class="brand"><span class="mark" aria-hidden="true"></span><span>Luminous <b>Wallet</b></span></div>
+        <div class="auth-title">
+          <h1 id="auth-title">Entre na sua conta</h1>
+          <p id="auth-description">Acesse o painel financeiro da sua casa.</p>
+        </div>
+        <form id="sign-in" method="post">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+          <label for="password">Senha</label>
+          <input id="password" type="password" autocomplete="current-password" required maxlength="128">
+          <button class="button primary auth-submit" type="submit" id="auth-submit">Entrar</button>
+        </form>
+        <a href="/auth/oidc/entrar" id="oidc-sign-in" class="button primary auth-submit" hidden>Entrar com o provedor</a>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <div class="auth-switch" id="auth-switch">
+          <span id="auth-switch-label">Primeiro acesso?</span>
+          <button class="link-button" id="auth-mode" type="button">Criar acesso</button>
+        </div>
+      </div>
+    </section>
+    <aside class="auth-aside" aria-label="Caixa doméstico">
+      <div class="auth-decoration" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="auth-copy">
+        <h2>Caixa<br>doméstico</h2>
+        <p>Acompanhe contas, compromissos e reembolsos da família.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true"></span><span>Luminous <b>Wallet</b></span></div>
+      <nav class="navigation" aria-label="Painel da casa">
+        <a href="#visao" data-screen="visao"><span class="nav-icon" aria-hidden="true">▦</span>Visão geral</a>
+        <a href="#contas" data-screen="contas"><span class="nav-icon" aria-hidden="true">▤</span>Contas</a>
+        <a href="#compromissos" data-screen="compromissos"><span class="nav-icon" aria-hidden="true">▣</span>Compromissos</a>
+        <a href="#reembolsos" data-screen="reembolsos"><span class="nav-icon" aria-hidden="true">↔</span>Reembolsos</a>
+      </nav>
+      <div class="sidebar-footer">
+        <details class="preferences">
+          <summary>Aparência</summary>
+          <label><input id="contrast" type="checkbox"> Alto contraste</label>
+          <label><input id="uppercase" type="checkbox"> Caixa alta</label>
+        </details>
+        <button id="sign-out" class="sidebar-button" type="button">Sair da conta <span aria-hidden="true">↗</span></button>
+      </div>
+    </aside>
+
+    <div class="work-area">
+      <header class="topbar">
+        <div class="context">
+          <label for="family-selector">Família</label>
+          <select id="family-selector" aria-label="Família ativa"></select>
+          <button id="new-family" class="button secondary" type="button">Nova família</button>
+        </div>
+        <button class="profile" id="edit-profile" type="button" title="Editar perfil">
+          <span class="avatar" aria-hidden="true">
+            <span id="avatar-initials"></span><img id="avatar-photo" alt="" hidden>
+          </span>
+          <span class="profile-label"><strong id="profile"></strong><small id="profile-name" hidden></small></span>
+          <span class="profile-edit">Editar perfil</span>
+        </button>
+      </header>
+      <main class="main" id="principal" tabindex="-1">
+        <div class="page-heading">
+          <div><h1 id="page-title">Visão geral</h1><p id="page-description"></p></div>
+          <div class="page-actions" id="page-actions"></div>
+        </div>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <div id="view" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <form id="editor-form">
+      <div class="dialog-heading"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-button" type="button" aria-label="Fechar">×</button></div>
+      <p id="dialog-description" class="dialog-description" hidden></p>
+      <div id="dialog-fields" class="fields"></div>
+      <p id="dialog-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" class="button secondary" type="button">Cancelar</button>
+        <button id="dialog-submit" class="button primary" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

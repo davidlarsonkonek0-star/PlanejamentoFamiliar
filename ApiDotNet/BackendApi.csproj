@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../Banco/01_schema.sql" LogicalName="001_schema_relacional.sql" />
+    <EmbeddedResource Include="../Banco/03_adequacao_diagramas.sql" LogicalName="002_adequacao_diagramas.sql" />
+    <EmbeddedResource Include="../Banco/04_sincronizacao.sql" LogicalName="003_sincronizacao.sql" />
+  </ItemGroup>
+
+</Project>

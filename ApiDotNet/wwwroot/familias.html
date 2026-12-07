@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Famílias | Luminous Wallet</title>
+  <link rel="stylesheet" href="/familias.css">
+  <script type="module" src="/familias.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Administração da família</h1><p>Homologação com dados fictícios</p></header>
+    <p id="status" role="status"></p>
+    <section id="acesso">
+      <h2>Entrar</h2>
+      <form id="entrar">
+        <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+        <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+        <button>Entrar</button>
+      </form>
+    </section>
+    <div id="painel" hidden>
+      <div class="linha"><strong id="identidade"></strong><button type="button" id="sair">Sair</button></div>
+      <section>
+        <h2>Famílias</h2>
+        <form id="criar-familia">
+          <label>Nome da família <input name="nome" maxlength="100" required></label>
+          <button>Criar família</button>
+        </form>
+        <label>Família administrada <select id="familia"></select></label>
+      </section>
+      <div id="casa" hidden>
+        <section>
+          <h2>Código de entrada</h2>
+          <p>Compartilhe o código com a pessoa que vai solicitar a entrada.</p>
+          <button type="button" id="gerar">Gerar código de entrada</button>
+          <p id="expiracao"></p>
+          <label id="codigo-rotulo" hidden>Código para compartilhar <input id="codigo" readonly></label>
+        </section>
+        <section>
+          <div class="linha"><h2>Pedidos de entrada</h2><button type="button" id="atualizar">Atualizar</button></div>
+          <ul id="pedidos"></ul>
+        </section>
+        <section>
+          <h2>Compromisso da Casa</h2>
+          <form id="criar-compromisso">
+            <label>Descrição <input name="nome" maxlength="100" required></label>
+            <label>Valor em reais <input name="valor" inputmode="decimal" required></label>
+            <label>Vencimento <input name="vencimento" type="date" required></label>
+            <label>Atribuir a <select name="atribuido" id="atribuir"></select></label>
+            <button>Criar compromisso</button>
+          </form>
+          <ul id="compromissos"></ul>
+        </section>
+        <section>
+          <h2>Pagamentos da Casa</h2>
+          <ul id="pagamentos"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
