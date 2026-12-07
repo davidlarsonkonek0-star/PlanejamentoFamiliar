@@ -281,7 +281,7 @@ class MaisFragment : Fragment() {
         }
         val foto = FotosPerfil.foto(activity, perfil.foto)?.takeIf { it.isFile }
         binding.fotoContaPerfil.scaleType = if (foto == null) ImageView.ScaleType.CENTER_INSIDE else ImageView.ScaleType.CENTER_CROP
-        if (foto == null) binding.fotoContaPerfil.setImageResource(R.drawable.ic_people)
+        if (foto == null) binding.fotoContaPerfil.setImageResource(R.drawable.ic_user)
         else binding.fotoContaPerfil.setImageURI(Uri.fromFile(foto))
     }
 
