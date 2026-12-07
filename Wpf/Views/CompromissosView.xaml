@@ -1,0 +1,94 @@
+<UserControl x:Class="PlanejamentoFamiliar.Wpf.Views.CompromissosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Converte true/false em Visible/Collapsed -->
+        <BooleanToVisibilityConverter x:Key="Visivel"/>
+    </UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="Compromissos da Casa" Style="{StaticResource TituloPagina}"/>
+        <TextBlock Text="{Binding Subtitulo}" Style="{StaticResource Legenda}" Margin="0,0,0,20"/>
+
+        <Border Style="{StaticResource Cartao}" Visibility="{Binding EhPessoal, Converter={StaticResource Visivel}}">
+            <TextBlock Style="{StaticResource Legenda}"
+                       Text="Compromissos são contas da família (luz, aluguel, internet...). Escolha uma família no menu ao lado ou crie uma em + Nova família."/>
+        </Border>
+
+        <StackPanel Visibility="{Binding EhFamilia, Converter={StaticResource Visivel}}">
+            <Border Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <TextBlock Text="Novo compromisso" Style="{StaticResource TituloSecao}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label Content="Nome" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Nome}"/>
+                            <TextBox x:Name="Nome" Text="{Binding Nome, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <Label Content="Valor (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Valor}"/>
+                            <TextBox x:Name="Valor" Text="{Binding Valor, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <Label Content="Vencimento" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Vencimento}"/>
+                            <DatePicker x:Name="Vencimento" SelectedDate="{Binding Vencimento}"/>
+                        </StackPanel>
+                        <Button Grid.Column="6" Content="Cadastrar" Style="{StaticResource BotaoPrimario}"
+                                VerticalAlignment="Bottom" Command="{Binding CriarCommand}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <CheckBox IsChecked="{Binding MostrarTodos}" DockPanel.Dock="Right" Content="Mostrar pagos e cancelados" VerticalAlignment="Center"
+                                  Foreground="{DynamicResource Muted}"/>
+                        <TextBlock Text="Compromissos" Style="{StaticResource TituloSecao}" Margin="0" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding Lista}" SelectedItem="{Binding Selecionado}" MaxHeight="420">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Vencimento" Binding="{Binding VenceEm}" Width="110"/>
+                            <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
+                            <DataGridTextColumn Header="Valor" Binding="{Binding Valor}" Width="130"/>
+                            <DataGridTextColumn Header="Em aberto" Binding="{Binding Aberto}" Width="130"/>
+                            <DataGridTextColumn Header="Situação" Binding="{Binding SituacaoTexto}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="Pagar o compromisso selecionado pela conta da Casa" Style="{StaticResource TituloSecao}" Margin="0,18,0,10"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label Content="Conta da Casa" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Conta}"/>
+                            <ComboBox x:Name="Conta" ItemsSource="{Binding Contas}" SelectedItem="{Binding Conta}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <Label Content="Valor pago (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=ValorPago}"/>
+                            <TextBox x:Name="ValorPago" Text="{Binding ValorPago, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <Button Grid.Column="4" Content="Registrar pagamento" Style="{StaticResource BotaoPrimario}"
+                                VerticalAlignment="Bottom" Command="{Binding PagarCommand}"/>
+                        <Button Grid.Column="6" Content="Cancelar compromisso" Style="{StaticResource BotaoPerigo}"
+                                VerticalAlignment="Bottom" Command="{Binding CancelarCommand}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

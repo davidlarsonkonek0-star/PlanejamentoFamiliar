@@ -15,8 +15,13 @@
         <DataTemplate DataType="{x:Type vm:InicioViewModel}"><views:InicioView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:ContasViewModel}"><views:ContasView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:LancamentosViewModel}"><views:LancamentosView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CompromissosViewModel}"><views:CompromissosView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MetasViewModel}"><views:MetasView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:CategoriasViewModel}"><views:CategoriasView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:TransferenciasViewModel}"><views:TransferenciasView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CartoesFaturasViewModel}"><views:CartoesFaturasView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PlanejamentoViewModel}"><views:PlanejamentoView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RelatoriosViewModel}"><views:RelatoriosView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:ConfiguracoesViewModel}"><views:ConfiguracoesView/></DataTemplate>
         <!-- Menu agrupado por área (base comum, Casa, Planejamento, Você) -->
         <CollectionViewSource x:Key="MenuAgrupado" Source="{Binding Menu}">

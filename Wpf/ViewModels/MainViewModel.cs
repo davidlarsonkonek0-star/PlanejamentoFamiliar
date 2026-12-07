@@ -72,6 +72,11 @@ public class MainViewModel : ViewModelBase
         new("Lançamentos", "lancamentos", "BASE"),
         new("Transferências", "transferencias", "BASE"),
         new("Categorias", "categorias", "BASE"),
+        new("Compromissos da Casa", "compromissos", "CASA"),
+        new("Cartões e faturas", "cartoes", "PLANEJAMENTO"),
+        new("Planejamento", "planejamento", "PLANEJAMENTO"),
+        new("Metas e orçamentos", "metas", "PLANEJAMENTO"),
+        new("Relatórios e dados", "relatorios", "PLANEJAMENTO"),
         new("Configurações", "configuracoes", "VOCÊ")
     ];
 
@@ -220,6 +225,11 @@ public class MainViewModel : ViewModelBase
             "lancamentos" => new LancamentosViewModel(),
             "categorias" => new CategoriasViewModel(),
             "transferencias" => new TransferenciasViewModel(),
+            "compromissos" => new CompromissosViewModel(),
+            "cartoes" => new CartoesFaturasViewModel(),
+            "planejamento" => new PlanejamentoViewModel(),
+            "metas" => new MetasViewModel(),
+            "relatorios" => new RelatoriosViewModel(),
             "configuracoes" => new ConfiguracoesViewModel(this),
             _ => new InicioViewModel()
         };

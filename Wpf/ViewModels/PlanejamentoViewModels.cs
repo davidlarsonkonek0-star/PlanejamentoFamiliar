@@ -1,161 +1,99 @@
-
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using PlanejamentoFamiliar.Wpf.Api;
 using PlanejamentoFamiliar.Wpf.Commands;
 
-namespace PlanejamentoFamiliar.Wpf.ViewModels
+namespace PlanejamentoFamiliar.Wpf.ViewModels;
+
+/// <summary>
+/// Tela Planejamento (RF-15, RF-18): projeção de 30/60/90 dias com saldo seguro
+/// e, na Casa, contas que se repetem todo mês (recorrências).
+/// </summary>
+public class PlanejamentoViewModel : ViewModelBase, IPagina
 {
-    public class PlanejamentoViewModel : INotifyPropertyChanged
+    private Projecao? _projecao;
+    private List<Recorrencia> _recorrencias = [];
+    private Recorrencia? _recorrencia;
+    private Compromisso? _ocorrencia;
+    private string _subtitulo = "", _nome = "", _valor = "", _quantidade = "12", _motivo = "", _novoValor = "";
+    private DateTime? _primeiro = DateTime.Today.AddDays(5);
+    private bool _ehFamilia;
+
+    public string Subtitulo { get => _subtitulo; set => Definir(ref _subtitulo, value); }
+    public string SaldoAtual => _projecao is null ? "—" : Dinheiro.Formatar(_projecao.SaldoAtualCentavos);
+    public List<ProjecaoDia> Horizontes => _projecao?.Horizontes ?? [];
+    public bool EhFamilia { get => _ehFamilia; set { if (Definir(ref _ehFamilia, value)) Avisar(nameof(SemFamilia)); } }
+    public bool SemFamilia => !EhFamilia;
+    public List<Recorrencia> Recorrencias { get => _recorrencias; set => Definir(ref _recorrencias, value); }
+    public List<Compromisso> Ocorrencias => Recorrencia?.Ocorrencias ?? [];
+    public Recorrencia? Recorrencia { get => _recorrencia; set { if (Definir(ref _recorrencia, value)) Avisar(nameof(Ocorrencias)); } }
+    public Compromisso? Ocorrencia { get => _ocorrencia; set { if (Definir(ref _ocorrencia, value)) NovoValor = value?.Valor.Replace("R$", "").Trim() ?? ""; } }
+    public string Nome { get => _nome; set => Definir(ref _nome, value); }
+    public string Valor { get => _valor; set => Definir(ref _valor, value); }
+    public string Quantidade { get => _quantidade; set => Definir(ref _quantidade, value); }
+    public DateTime? Primeiro { get => _primeiro; set => Definir(ref _primeiro, value); }
+    public string Motivo { get => _motivo; set => Definir(ref _motivo, value); }
+    public string NovoValor { get => _novoValor; set => Definir(ref _novoValor, value); }
+
+    public AsyncRelayCommand CriarCommand { get; }
+    public AsyncRelayCommand CancelarCommand { get; }
+    public AsyncRelayCommand EditarOcorrenciaCommand { get; }
+
+    private string Caminho => $"familias/{Sessao.Escopo.FamiliaId}/recorrencias";
+
+    public PlanejamentoViewModel()
     {
-        private string mensagem = string.Empty;
+        CriarCommand = new AsyncRelayCommand(CriarAsync);
+        CancelarCommand = new AsyncRelayCommand(CancelarAsync, () => Recorrencia is { Cancelada: false });
+        EditarOcorrenciaCommand = new AsyncRelayCommand(EditarOcorrenciaAsync, () => Ocorrencia?.EmAberto == true);
+    }
 
-        private decimal receitasPrevistas = 5000.00m;
-        private decimal despesasPrevistas = 3200.00m;
-        private decimal saldoProjetado = 1800.00m;
+    public async Task CarregarAsync()
+    {
+        EhFamilia = Sessao.Escopo.EhFamilia;
+        Subtitulo = $"Para onde o saldo vai · {Sessao.Escopo.Nome}";
+        _projecao = await Sessao.Api.GetAsync<Projecao>($"{Sessao.Escopo.Caminho}/projecao");
+        Avisar(nameof(SaldoAtual)); Avisar(nameof(Horizontes));
+        var selecionada = Recorrencia?.Id;
+        Recorrencias = EhFamilia ? await Sessao.Api.ListarAsync<Recorrencia>(Caminho) : [];
+        Recorrencia = Recorrencias.FirstOrDefault(r => r.Id == selecionada) ?? Recorrencias.FirstOrDefault();
+    }
 
-        private double progressoAlimentacao = 75;
-        private double progressoMoradia = 90;
-        private double progressoTransporte = 40;
-
-        private double progressoReserva = 60;
-        private double progressoViagem = 35;
-
-        public string Mensagem
-        {
-            get => mensagem;
-            set
+    private async Task CriarAsync()
+    {
+        if (!Ui.Exigir(Nome, "Nome") || Ui.CentavosDe(Valor, "Valor") is not { } valor) return;
+        if (!int.TryParse(Quantidade, out var qtd) || qtd is < 1 or > 60) { Ui.Mensagem("Quantidade de meses vai de 1 a 60."); return; }
+        if (await Ui.Executar(() => Sessao.Api.PostAsync(Caminho, new
             {
-                mensagem = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public decimal ReceitasPrevistas
+                nome = Nome.Trim(), valorCentavos = valor, primeiroVencimento = Dinheiro.Data(Primeiro), quantidade = qtd
+            }), null, "Recorrência criada."))
         {
-            get => receitasPrevistas;
-            set
+            Nome = Valor = "";
+            await Ui.Executar(CarregarAsync);
+        }
+    }
+
+    private async Task CancelarAsync()
+    {
+        if (Recorrencia is not { } r || !Ui.Exigir(Motivo, "Motivo do cancelamento")) return;
+        if (!Ui.Confirmar($"Cancelar as ocorrências futuras de \"{r.Nome}\"?")) return;
+        if (await Ui.Executar(() => Sessao.Api.PostAsync($"{Caminho}/{r.Id}/cancelamentos", new
             {
-                receitasPrevistas = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public decimal DespesasPrevistas
+                motivo = Motivo.Trim(), expectedRevision = r.Revision,
+                ocorrenciaRevisions = r.Ocorrencias.ToDictionary(o => o.Id, o => o.Revision)
+            }), null, "Recorrência cancelada."))
         {
-            get => despesasPrevistas;
-            set
+            Motivo = "";
+            await Ui.Executar(CarregarAsync);
+        }
+    }
+
+    private async Task EditarOcorrenciaAsync()
+    {
+        if (Recorrencia is not { } r || Ocorrencia is not { } o || Ui.CentavosDe(NovoValor, "Novo valor") is not { } valor) return;
+        if (await Ui.Executar(() => Sessao.Api.PatchAsync<System.Text.Json.JsonElement>($"{Caminho}/{r.Id}/ocorrencias/{o.Id}", new
             {
-                despesasPrevistas = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public decimal SaldoProjetado
-        {
-            get => saldoProjetado;
-            set
-            {
-                saldoProjetado = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public double ProgressoAlimentacao
-        {
-            get => progressoAlimentacao;
-            set
-            {
-                progressoAlimentacao = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public double ProgressoMoradia
-        {
-            get => progressoMoradia;
-            set
-            {
-                progressoMoradia = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public double ProgressoTransporte
-        {
-            get => progressoTransporte;
-            set
-            {
-                progressoTransporte = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public double ProgressoReserva
-        {
-            get => progressoReserva;
-            set
-            {
-                progressoReserva = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public double ProgressoViagem
-        {
-            get => progressoViagem;
-            set
-            {
-                progressoViagem = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public RelayCommand AbrirDashboardCommand { get; }
-        public RelayCommand AbrirLancamentosCommand { get; }
-        public RelayCommand AbrirContasCommand { get; }
-        public RelayCommand AbrirCategoriasCommand { get; }
-        public RelayCommand AbrirCartoesCommand { get; }
-        public RelayCommand AbrirFamiliaCommand { get; }
-        public RelayCommand AbrirRelatoriosCommand { get; }
-
-        public PlanejamentoViewModel()
-        {
-            AbrirDashboardCommand =
-                new RelayCommand(() => Navegar("Dashboard"));
-
-            AbrirLancamentosCommand =
-                new RelayCommand(() => Navegar("Lançamentos"));
-
-            AbrirContasCommand =
-                new RelayCommand(() => Navegar("Contas"));
-
-            AbrirCategoriasCommand =
-                new RelayCommand(() => Navegar("Categorias"));
-
-            AbrirCartoesCommand =
-                new RelayCommand(() => Navegar("Cartões e faturas"));
-
-            AbrirFamiliaCommand =
-                new RelayCommand(() => Navegar("Família"));
-
-            AbrirRelatoriosCommand =
-                new RelayCommand(() => Navegar("Relatórios"));
-        }
-
-        private void Navegar(string tela)
-        {
-            Mensagem = "Navegação para " + tela +
-                       " ainda não implementada.";
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(
-            [CallerMemberName] string propriedade = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propriedade));
-        }
+                valorCentavos = valor, expectedRevision = r.Revision,
+                ocorrenciaRevisions = r.Ocorrencias.ToDictionary(x => x.Id, x => x.Revision)
+            }), null, "Ocorrência atualizada."))
+            await Ui.Executar(CarregarAsync);
     }
 }
