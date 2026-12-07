@@ -44,7 +44,7 @@
                 android:focusable="true"
                 android:src="@drawable/ic_edit"
                 app:tint="@color/luminous_muted"
-                android:contentDescription="Editar Cartão" />
+                android:contentDescription="@string/tela_editar_cartao" />
         </LinearLayout>
 
         <TextView
@@ -67,7 +67,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Disponível" />
+                android:text="@string/tela_disponivel" />
 
             <TextView
                 android:id="@+id/tv_limite_disponivel"
@@ -124,7 +124,7 @@
             android:layout_height="wrap_content"
             android:textStyle="bold"
             android:layout_marginBottom="8dp"
-            android:text="Faturas" />
+            android:text="@string/tela_faturas" />
 
         <TextView
             android:id="@+id/tv_credito_cartao"

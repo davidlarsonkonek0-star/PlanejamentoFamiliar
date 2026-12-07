@@ -28,7 +28,7 @@
             style="@style/Luminous.Text.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Valor (R$)" />
+            android:text="@string/tela_valor_r" />
 
         <EditText
             android:id="@+id/et_valor"
@@ -46,7 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="Tipo de Movimentação" />
+            android:text="@string/tela_tipo_de_movimentacao" />
 
         <RadioGroup
             android:id="@+id/rg_tipo"
@@ -61,21 +61,21 @@
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
                 android:checked="true"
-                android:text="Despesa" />
+                android:text="@string/tela_despesa" />
 
             <RadioButton
                 android:id="@+id/rb_receita"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="Receita" />
+                android:text="@string/tela_receita" />
 
             <RadioButton
                 android:id="@+id/rb_transferencia"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="Transferência" />
+                android:text="@string/tela_transferencia" />
         </RadioGroup>
 
         <!-- Conta de Origem -->
@@ -85,7 +85,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="Conta / Origem" />
+            android:text="@string/tela_conta_origem" />
 
         <Spinner
             android:id="@+id/sp_origem"
@@ -101,7 +101,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:hint="Taxa opcional (R$)"
+            android:hint="@string/tela_taxa_opcional_r"
             android:inputType="number"
             android:visibility="gone" />
 
@@ -119,7 +119,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
             android:visibility="gone"
-            android:text="Conta de Destino" />
+            android:text="@string/tela_conta_de_destino" />
 
         <Spinner
             android:id="@+id/sp_destino"
@@ -137,7 +137,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="Categoria" />
+            android:text="@string/tela_categoria" />
 
         <Spinner
             android:id="@+id/sp_categoria"
@@ -153,7 +153,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="Data" />
+            android:text="@string/tela_data" />
 
         <EditText
             android:id="@+id/et_data"
@@ -176,7 +176,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="Situação" />
+            android:text="@string/tela_situacao" />
 
         <RadioGroup
             android:id="@+id/rg_situacao"
@@ -191,14 +191,14 @@
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
                 android:checked="true"
-                android:text="Efetivado" />
+                android:text="@string/tela_efetivado" />
 
             <RadioButton
                 android:id="@+id/rb_previsto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="Previsto" />
+                android:text="@string/tela_previsto" />
         </RadioGroup>
 
         <!-- Descrição Opcional -->
@@ -207,7 +207,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="Descrição (opcional)" />
+            android:text="@string/tela_descricao_opcional" />
 
         <EditText
             android:id="@+id/et_descricao"
@@ -217,7 +217,7 @@
             android:autofillHints="" android:background="@drawable/bg_campo"
             android:inputType="textCapSentences"
             android:paddingHorizontal="14dp"
-            android:hint="Ex: Mercado semanal, Aluguel..."
+            android:hint="@string/tela_ex_mercado_da_semana_aluguel"
             android:textSize="14sp" />
 
         <!-- Botões Salvar e Cancelar -->

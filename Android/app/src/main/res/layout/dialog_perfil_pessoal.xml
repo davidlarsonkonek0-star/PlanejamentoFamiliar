@@ -28,7 +28,7 @@
             style="@style/Luminous.Button.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Consultar perfil do painel"
+            android:text="@string/tela_consultar_perfil_do_painel"
             android:visibility="gone" />
 
         <ImageView
@@ -45,20 +45,20 @@
             style="@style/Luminous.Button.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Escolher foto (opcional)" />
+            android:text="@string/tela_escolher_foto_opcional" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/remover_foto"
             style="@style/Luminous.Button.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Remover foto"
+            android:text="@string/tela_remover_foto"
             android:visibility="gone" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nome">
+            android:hint="@string/tela_nome">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/nome_perfil"
@@ -73,7 +73,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Apelido (opcional)">
+            android:hint="@string/tela_apelido_opcional">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/apelido_perfil"
@@ -105,7 +105,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="PIN local (mínimo 4 dígitos)">
+            android:hint="@string/tela_pin_local_minimo_4_digitos">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/nova_senha"
@@ -122,7 +122,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Confirme o PIN local">
+            android:hint="@string/tela_confirme_o_pin_local">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/confirmar_senha"

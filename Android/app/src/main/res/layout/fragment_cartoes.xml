@@ -19,7 +19,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:text="Movimento"
+            android:text="@string/tela_movimento"
             app:icon="@drawable/ic_back" />
 
         <TextView
@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Cartões e Faturas" />
+            android:text="@string/tela_cartoes_e_faturas" />
 
         <!-- Loader Informativo -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -54,7 +54,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="6dp"
-                android:text="Novo Cartão"
+                android:text="@string/tela_novo_cartao"
                 app:icon="@drawable/ic_add" />
 
             <com.google.android.material.button.MaterialButton
@@ -63,7 +63,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Parcelamento"
+                android:text="@string/tela_parcelamento"
                 app:icon="@drawable/ic_wallet" />
         </LinearLayout>
 
@@ -104,7 +104,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
-                    android:text="Nenhum cartão cadastrado" />
+                    android:text="@string/tela_nenhum_cartao_cadastrado" />
 
                 <TextView
                     android:id="@+id/tv_sem_cartoes"
@@ -112,7 +112,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="Cadastre seus cartões de crédito para gerenciar limites e faturas." />
+                    android:text="@string/tela_cadastre_seus_cartoes_de_credito_para_ge" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

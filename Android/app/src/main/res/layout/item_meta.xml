@@ -81,7 +81,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
-            android:text="Editar meta" />
+            android:text="@string/tela_editar_meta" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_registrar_aporte"
@@ -90,7 +90,7 @@
             android:layout_height="38dp"
             android:minHeight="38dp"
             android:textSize="13sp"
-            android:text="Registrar Aporte"
+            android:text="@string/tela_registrar_aporte"
             app:icon="@drawable/ic_add" />
 
     </LinearLayout>

@@ -78,7 +78,7 @@
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:background="@drawable/bg_status"
-                android:text="Efetivado" />
+                android:text="@string/tela_efetivado" />
         </LinearLayout>
 
 

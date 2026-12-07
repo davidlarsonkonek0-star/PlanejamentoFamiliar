@@ -73,7 +73,7 @@
                             style="@style/Luminous.Text.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Editar perfil pessoal"
+                            android:text="@string/tela_editar_perfil_pessoal"
                             android:textStyle="bold" />
 
                         <TextView
@@ -97,7 +97,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
-                    android:text="Ativar digital" />
+                    android:text="@string/tela_ativar_digital" />
 
                 <TextView
                     android:id="@+id/item_perfil_familiar"
@@ -110,7 +110,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
-                    android:text="Trocar perfil pessoal" />
+                    android:text="@string/tela_trocar_perfil_pessoal" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/item_conta_luminous"
@@ -127,7 +127,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
-                    android:text="Homologação da API"
+                    android:text="@string/tela_homologacao_da_api"
                     android:visibility="gone" />
 
                 <View
@@ -173,7 +173,7 @@
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_wallet"
                         app:tint="@color/luminous_teal"
-                        android:contentDescription="Gerenciar Contas" />
+                        android:contentDescription="@string/tela_gerenciar_contas" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -192,7 +192,7 @@
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Cadastrar, editar ou arquivar contas" />
+                            android:text="@string/tela_cadastrar_editar_ou_arquivar_contas" />
                     </LinearLayout>
 
                     <ImageView
@@ -226,7 +226,7 @@
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_list"
                         app:tint="@color/luminous_teal"
-                        android:contentDescription="Gerenciar Categorias" />
+                        android:contentDescription="@string/tela_gerenciar_categorias" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -245,7 +245,7 @@
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Organizar categorias de receitas e despesas" />
+                            android:text="@string/tela_organizar_categorias_de_receitas_e_despe" />
                     </LinearLayout>
 
                     <ImageView
@@ -271,14 +271,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Contas e Saldos" />
+                android:text="@string/tela_contas_e_saldos" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_nova_conta"
                 style="@style/Luminous.Button.Teal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nova Conta"
+                android:text="@string/tela_nova_conta"
                 app:icon="@drawable/ic_add" />
         </LinearLayout>
 
@@ -296,7 +296,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:text="Relatórios e exportação" />
+            android:text="@string/tela_relatorios_e_exportacao" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Luminous.Card"
@@ -339,7 +339,7 @@
                         style="@style/Luminous.Button.Primary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Ver Relatório e Fluxo de 3 Meses"
+                        android:text="@string/tela_ver_relatorio_e_fluxo_de_3_meses"
                         app:icon="@drawable/ic_chart" />
 
                     <com.google.android.material.button.MaterialButton
@@ -348,7 +348,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:minHeight="48dp"
-                        android:text="Relatório por período" />
+                        android:text="@string/tela_relatorio_por_periodo" />
                 </LinearLayout>
 
                 <View
@@ -363,7 +363,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="48dp"
-                    android:text="Importar CSV" />
+                    android:text="@string/tela_importar_csv" />
 
                 <LinearLayout
                     android:id="@+id/item_exportar_csv"
@@ -382,7 +382,7 @@
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_export"
                         app:tint="@color/luminous_teal"
-                        android:contentDescription="Exportar CSV" />
+                        android:contentDescription="@string/tela_exportar_csv" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -394,14 +394,14 @@
                             style="@style/Luminous.Text.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Exportar Lançamentos em CSV"
+                            android:text="@string/tela_exportar_lancamentos_em_csv"
                             android:textStyle="bold" />
 
                         <TextView
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Gerar planilha de dados do período" />
+                            android:text="@string/tela_gerar_planilha_de_dados_do_periodo" />
                     </LinearLayout>
 
                     <ImageView
@@ -421,7 +421,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="BACKUP PESSOAL" />
+            android:text="@string/tela_backup_pessoal" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_backup"
@@ -453,7 +453,7 @@
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_backup"
                         app:tint="@color/luminous_teal"
-                        android:contentDescription="Exportar Backup" />
+                        android:contentDescription="@string/tela_exportar_backup" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -465,14 +465,14 @@
                             style="@style/Luminous.Text.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Exportar backup pessoal (.lwb)"
+                            android:text="@string/tela_exportar_backup_pessoal_lwb"
                             android:textStyle="bold" />
 
                         <TextView
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Salvar cópia completa dos seus dados" />
+                            android:text="@string/tela_salvar_copia_completa_dos_seus_dados" />
                     </LinearLayout>
 
                     <ImageView
@@ -506,7 +506,7 @@
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_refresh"
                         app:tint="@color/luminous_teal"
-                        android:contentDescription="Restaurar Backup" />
+                        android:contentDescription="@string/tela_restaurar_backup" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -518,14 +518,14 @@
                             style="@style/Luminous.Text.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Restaurar backup pessoal (.lwb)"
+                            android:text="@string/tela_restaurar_backup_pessoal_lwb"
                             android:textStyle="bold" />
 
                         <TextView
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Restaurar dados a partir de um arquivo .lwb" />
+                            android:text="@string/tela_restaurar_dados_a_partir_de_um_arquivo_l" />
                     </LinearLayout>
 
                     <ImageView
@@ -541,7 +541,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="48dp"
-                    android:text="Restaurar cópia anterior" />
+                    android:text="@string/tela_restaurar_copia_anterior" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -598,7 +598,7 @@
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Alternar entre tema claro e escuro" />
+                            android:text="@string/tela_alternar_entre_tema_claro_e_escuro" />
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
@@ -704,7 +704,7 @@
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Manual de instruções e diretrizes" />
+                            android:text="@string/tela_manual_de_instrucoes_e_diretrizes" />
                     </LinearLayout>
 
                     <ImageView
@@ -723,7 +723,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="DIÁRIO DO PILOTO" />
+            android:text="@string/tela_diario_do_piloto" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Luminous.Card"
@@ -776,7 +776,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="ZONA DE PERIGO" />
+            android:text="@string/tela_zona_de_perigo" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_dados_piloto"
@@ -808,7 +808,7 @@
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_add"
                         app:tint="@color/luminous_teal"
-                        android:contentDescription="Popular Dados de Teste" />
+                        android:contentDescription="@string/tela_preencher_dados_de_teste" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -820,14 +820,14 @@
                             style="@style/Luminous.Text.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Popular Dados de Teste (14 Dias)"
+                            android:text="@string/tela_preencher_dados_de_teste_14_dias"
                             android:textStyle="bold" />
 
                         <TextView
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Preencher com contas, lançamentos e metas fictícias" />
+                            android:text="@string/tela_preencher_com_contas_lancamentos_e_metas" />
                     </LinearLayout>
 
                     <ImageView
@@ -861,7 +861,7 @@
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_close"
                     app:tint="@color/luminous_error"
-                    android:contentDescription="Limpar Dados" />
+                    android:contentDescription="@string/tela_limpar_dados" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -873,7 +873,7 @@
                         style="@style/Luminous.Text.Body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Limpar Dados do Aplicativo"
+                        android:text="@string/tela_limpar_dados_do_aplicativo"
                         android:textColor="@color/luminous_error"
                         android:textStyle="bold" />
 
@@ -881,7 +881,7 @@
                         style="@style/Luminous.Text.Caption"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Apagar todos os dados financeiros locais" />
+                        android:text="@string/tela_apagar_todos_os_dados_financeiros_locais" />
                 </LinearLayout>
 
                 <ImageView

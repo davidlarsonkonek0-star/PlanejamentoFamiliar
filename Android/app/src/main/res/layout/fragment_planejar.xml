@@ -18,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Planejamento e Metas" />
+            android:text="@string/tela_planejamento_e_metas" />
 
         <!-- Loader Informativo -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -44,14 +44,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Orçamento do Mês" />
+                android:text="@string/tela_orcamento_do_mes" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_copiar_anterior"
                 style="@style/Luminous.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Copiar anterior" />
+                android:text="@string/tela_copiar_anterior" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -60,7 +60,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Definir Limite por Categoria"
+            android:text="@string/tela_definir_limite_por_categoria"
             app:icon="@drawable/ic_add" />
 
         <LinearLayout
@@ -91,7 +91,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="Nenhum limite definido para este mês." />
+                    android:text="@string/tela_nenhum_limite_definido_para_este_mes" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -109,14 +109,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Metas de Economia" />
+                android:text="@string/tela_metas_de_economia" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_nova_meta"
                 style="@style/Luminous.Button.Teal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nova Meta"
+                android:text="@string/tela_nova_meta"
                 app:icon="@drawable/ic_add" />
         </LinearLayout>
 
@@ -147,7 +147,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="Nenhuma meta criada ainda." />
+                    android:text="@string/tela_nenhuma_meta_criada_ainda" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -98,7 +98,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
-                    android:text="Saldo Total Geral"
+                    android:text="@string/tela_saldo_total"
                     android:textColor="@color/luminous_sidebar_muted" />
 
                 <TextView
@@ -115,7 +115,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:accessibilityLiveRegion="polite"
-                    android:text="Há contas com saldo negativo."
+                    android:text="@string/tela_ha_contas_com_saldo_negativo"
                     android:textColor="#FFCF9C"
                     android:visibility="gone" />
 
@@ -142,7 +142,7 @@
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Receitas do Mês"
+                            android:text="@string/tela_receitas_do_mes"
                             android:textColor="@color/luminous_sidebar_muted" />
 
                         <TextView
@@ -165,7 +165,7 @@
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Despesas do Mês"
+                            android:text="@string/tela_despesas_do_mes"
                             android:textColor="@color/luminous_sidebar_muted" />
 
                         <TextView
@@ -188,7 +188,7 @@
                             style="@style/Luminous.Text.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Resultado"
+                            android:text="@string/tela_resultado"
                             android:textColor="@color/luminous_sidebar_muted" />
 
                         <TextView
@@ -250,7 +250,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:text="Novo Lançamento Rápido"
+            android:text="@string/tela_novo_lancamento_rapido"
             app:icon="@drawable/ic_add" />
 
         <!-- Seção: Últimos Lançamentos -->
@@ -266,14 +266,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Últimos Lançamentos" />
+                android:text="@string/tela_ultimos_lancamentos" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_ver_todos"
                 style="@style/Luminous.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ver todos" />
+                android:text="@string/tela_ver_todos" />
         </LinearLayout>
 
         <LinearLayout
@@ -311,7 +311,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="Nenhum lançamento registrado ainda neste mês." />
+                    android:text="@string/tela_nenhum_lancamento_registrado_ainda_neste" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

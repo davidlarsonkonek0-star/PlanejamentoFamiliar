@@ -37,7 +37,7 @@
                 style="@style/Luminous.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Voltar ao modo local" />
+                android:text="@string/tela_voltar_ao_modo_local" />
 
             <TextView
                 android:id="@+id/titulo_homologacao"
@@ -45,7 +45,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:accessibilityHeading="true"
-                android:text="Homologação da API" />
+                android:text="@string/tela_homologacao_da_api" />
 
             <TextView
                 android:id="@+id/endereco"
@@ -60,7 +60,7 @@
                 style="@style/Luminous.Button.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Testar conexão" />
+                android:text="@string/tela_testar_conexao" />
 
             <TextView
                 android:id="@+id/resultado_api"
@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="12dp"
                 android:accessibilityLiveRegion="polite"
-                android:text="Use apenas credenciais e valores fictícios." />
+                android:text="@string/tela_use_apenas_credenciais_e_valores_fictici" />
 
             <LinearLayout
                 android:id="@+id/painel_login"
@@ -141,7 +141,7 @@
                     style="@style/Luminous.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Consultar contas e saldos" />
+                    android:text="@string/tela_consultar_contas_e_saldos" />
 
                 <LinearLayout
                     android:id="@+id/lista_contas_api"
@@ -154,7 +154,7 @@
                     style="@style/Luminous.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Reenviar último lançamento"
+                    android:text="@string/tela_reenviar_ultimo_lancamento"
                     android:visibility="gone" />
 
                 <TextView
@@ -177,7 +177,7 @@
                     style="@style/Luminous.Button.Text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Sair da sessão remota" />
+                    android:text="@string/tela_sair_da_sessao_remota" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

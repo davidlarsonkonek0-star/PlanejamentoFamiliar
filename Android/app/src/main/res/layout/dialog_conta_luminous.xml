@@ -18,7 +18,7 @@
             android:id="@+id/novo_pin_conta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Novo PIN local"
+            android:hint="@string/tela_novo_pin_local"
             android:visibility="gone">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -35,7 +35,7 @@
             android:id="@+id/confirma_pin_conta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Confirme o novo PIN"
+            android:hint="@string/tela_confirme_o_novo_pin"
             android:visibility="gone">
 
             <com.google.android.material.textfield.TextInputEditText

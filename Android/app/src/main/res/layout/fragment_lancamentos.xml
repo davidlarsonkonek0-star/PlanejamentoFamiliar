@@ -146,7 +146,7 @@
                 android:drawableStart="@drawable/ic_search"
                 android:drawablePadding="12dp"
                 android:paddingHorizontal="16dp"
-                android:hint="Buscar lançamentos..."
+                android:hint="@string/tela_buscar_lancamentos"
                 android:textColor="@color/luminous_ink"
                 android:textColorHint="@color/luminous_muted"
                 android:drawableTint="@color/luminous_muted"
@@ -170,42 +170,42 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Todos" />
+                android:text="@string/tela_todos" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_receitas"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Receitas" />
+                android:text="@string/tela_receitas" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_despesas"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Despesas" />
+                android:text="@string/tela_despesas" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_transferencias"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Transferências" />
+                android:text="@string/tela_transferencias" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_previstos"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Previstos" />
+                android:text="@string/tela_previstos" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_atrasados"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Atrasados" />
+                android:text="@string/tela_atrasados" />
 
         </com.google.android.material.chip.ChipGroup>
 
@@ -294,7 +294,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"
-                    android:text="Sem lançamentos" />
+                    android:text="@string/tela_sem_lancamentos" />
 
                 <TextView
                     android:id="@+id/tv_vazio"
@@ -302,7 +302,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="Nenhum lançamento encontrado para os filtros selecionados." />
+                    android:text="@string/tela_nenhum_lancamento_encontrado_para_os_fil" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
