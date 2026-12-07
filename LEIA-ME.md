@@ -11,6 +11,7 @@ Aplicativo para organizar o dinheiro da pessoa e da família: contas, lançament
 | `ApiNode` | API em Node:Confere o login (JWT) e repassa para a API .NET. |
 | `Docker` | Sobe o banco e as duas APIs juntos. |
 | `Android` | App Android (Kotlin) Luminous Wallet. Fala com a ApiNode usando JWT. |
+| `Wpf` | App de Windows (WPF, .NET 10) do Planejamento Familiar. |
 
 ## Como funciona
 
