@@ -1,0 +1,70 @@
+# Sobe o banco, a API .NET e a API Node. Rode nesta pasta: docker compose up -d --build
+# As pastas de código ficam ao lado (Banco, ApiDotNet, ApiNode).
+name: luminous
+
+services:
+  banco:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: luminous_simples
+      POSTGRES_USER: luminous
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      - dados-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U luminous -d luminous_simples"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  dotnet:
+    image: luminous-dotnet:${LUMINOUS_TAG:-simples}
+    build:
+      context: ..
+      dockerfile: ApiDotNet/Dockerfile
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Wallet: "Host=banco;Port=5432;Database=luminous_simples;Username=luminous;Password=${POSTGRES_PASSWORD:?Configure POSTGRES_PASSWORD no arquivo .env};GSS Encryption Mode=Disable"
+      JWT_SECRET: ${JWT_SECRET:?Configure JWT_SECRET no arquivo .env}
+    volumes:
+      # Chaves de DataProtection do ASP.NET: sobrevivem quando o container é recriado.
+      - chaves-dotnet:/home/app/.aspnet/DataProtection-Keys
+    depends_on:
+      banco:
+        condition: service_healthy
+    healthcheck:
+      # A imagem aspnet não tem curl nem wget: o bash abre a conexão TCP direto.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /api/saude HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200 '"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+
+  node:
+    image: luminous-node:${LUMINOUS_TAG:-simples}
+    build:
+      context: ..
+      dockerfile: ApiNode/Dockerfile
+    environment:
+      PORT: "3000"
+      DOTNET_API_URL: http://dotnet:8080
+      JWT_SECRET: ${JWT_SECRET:?Configure JWT_SECRET no arquivo .env}
+    ports:
+      - "${LUMINOUS_BIND:-127.0.0.1}:${LUMINOUS_PORT:-8080}:3000"
+    depends_on:
+      dotnet:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/saude/banco',{signal:AbortSignal.timeout(2500)}).then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  dados-postgres:
+  chaves-dotnet:

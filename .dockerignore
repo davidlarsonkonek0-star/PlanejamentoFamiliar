@@ -1,0 +1,15 @@
+# O Docker usa a raiz do repositório como contexto: só entra o que é liberado abaixo.
+**
+!ApiDotNet/
+!ApiDotNet/**
+!ApiNode/
+!ApiNode/**
+!Banco/
+!Banco/01_schema.sql
+!Banco/03_adequacao_diagramas.sql
+!Banco/04_sincronizacao.sql
+**/node_modules/
+**/bin/
+**/obj/
+**/.env*
+**/*.tar
