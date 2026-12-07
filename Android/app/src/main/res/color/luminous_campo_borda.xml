@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Borda dos campos: Accent quando focado, Line no resto (igual ao WPF) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/luminous_teal" android:state_focused="true" />
+    <item android:color="@color/luminous_teal" android:state_hovered="true" />
+    <item android:color="@color/luminous_border" />
+</selector>

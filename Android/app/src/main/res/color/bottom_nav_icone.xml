@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone do menu: verde-menta quando selecionado (borda Mint do WPF) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/luminous_mint" android:state_checked="true" />
+    <item android:color="@color/luminous_sidebar_muted" />
+</selector>

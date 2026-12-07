@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--suppress AndroidDomInspection, AndroidDomInspection -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/luminous_surface">
+
+    <TextView
+        android:id="@+id/familia_ativa_api"
+        style="@style/Luminous.Text.Section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/homologacao_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!--suppress AndroidDomInspection -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/voltar"
+                style="@style/Luminous.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tela_voltar_ao_modo_local" />
+
+            <TextView
+                android:id="@+id/titulo_homologacao"
+                style="@style/Luminous.Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:text="@string/tela_homologacao_da_api" />
+
+            <TextView
+                android:id="@+id/endereco"
+                style="@style/Luminous.Text.Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:textIsSelectable="true" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/testar_conexao"
+                style="@style/Luminous.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tela_testar_conexao" />
+
+            <TextView
+                android:id="@+id/resultado_api"
+                style="@style/Luminous.Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/tela_use_apenas_credenciais_e_valores_fictici" />
+
+            <LinearLayout
+                android:id="@+id/painel_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/conta_luminous_email">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/email_api"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:singleLine="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/conta_luminous_senha">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/senha_api"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:saveEnabled="false"
+                        android:singleLine="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/entrar_api"
+                    style="@style/Luminous.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/conta_luminous_entrar" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/esqueci_senha_api"
+                    style="@style/Luminous.Button.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/conta_esqueci_senha" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/painel_contas_api"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/identidade_api"
+                    style="@style/Luminous.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/atualizar_contas_api"
+                    style="@style/Luminous.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tela_consultar_contas_e_saldos" />
+
+                <LinearLayout
+                    android:id="@+id/lista_contas_api"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/reenviar_api"
+                    style="@style/Luminous.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tela_reenviar_ultimo_lancamento"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/estado_lancamento_api"
+                    style="@style/Luminous.Text.Muted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/painel_familia_api"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/sair_api"
+                    style="@style/Luminous.Button.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tela_sair_da_sessao_remota" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

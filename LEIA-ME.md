@@ -8,26 +8,32 @@ Aplicativo para organizar o dinheiro da pessoa e da família: contas, lançament
 | --- | --- |
 | `Banco` | Scripts do banco de dados (PostgreSQL). |
 | `ApiDotNet` | API em .NET: regras de negócio. É a única parte que fala com o banco. |
-| `ApiNode` | API em Node: porta de entrada. Confere o login (JWT) e repassa para a API .NET. |
+| `ApiNode` | API em Node:Confere o login (JWT) e repassa para a API .NET. |
 | `Docker` | Sobe o banco e as duas APIs juntos. |
+| `Android` | App Android (Kotlin) Luminous Wallet. Fala com a ApiNode usando JWT. |
 
-## Como as partes conversam
+## Como funciona
 
-```
 App  →  ApiNode (porta 8080)  →  ApiDotNet  →  Banco (PostgreSQL)
-```
 
 ## Como rodar
 
-Precisa do **Docker Desktop** aberto. Na pasta `Docker`:
-
-```powershell
-.\configurar-docker.ps1
-docker compose up -d --build
-```
+Precisa do Docker Desktop aberto. Na pasta Docker`:
 
 O primeiro comando cria o arquivo `.env` com senhas aleatórias. Ele fica só no seu PC e não vai para o Git.
 
 Para testar, abra http://localhost:8080/api/saude no navegador.
 
 Para desligar: `docker compose down`.
+
+## App Android
+
+O app Android (`Android/`) foi o primeiro projeto do Luminous. Ele já estava quase pronto e serviu de base para as outras partes (API e app desktop). Agora ele usa a mesma API: login com JWT, contas, lançamentos, perfil e família.
+
+Para testar no emulador, com o Docker ligado, rode na pasta `Android`:
+
+```powershell
+.\gradlew.bat :app:installRemotoDebug "-PwalletHomologacaoUrl=http://10.0.2.2:8080/"
+```
+
+`10.0.2.2` é o endereço do seu PC visto de dentro do emulador. Mais detalhes em `Android/LEIA-ME.md`.

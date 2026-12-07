@@ -1,0 +1,53 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (Night). -->
+    <style name="Base.Theme.LuminousWallet" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/luminous_primary</item>
+        <item name="colorOnPrimary">@color/luminous_on_primary</item>
+        <item name="colorPrimaryContainer">@color/luminous_tint</item>
+        <item name="colorOnPrimaryContainer">@color/luminous_teal</item>
+        <item name="colorSecondaryContainer">@color/luminous_tint</item>
+        <item name="colorOnSecondaryContainer">@color/luminous_teal</item>
+        <item name="colorSecondary">@color/luminous_teal</item>
+        <item name="colorSurface">@color/luminous_surface</item>
+        <item name="colorOnSurface">@color/luminous_ink</item>
+        <item name="colorOnSurfaceVariant">@color/luminous_muted</item>
+        <item name="colorOutline">@color/luminous_border</item>
+        <item name="colorError">@color/luminous_error</item>
+        <item name="colorSurfaceContainerLowest">@color/luminous_surface</item>
+        <item name="colorSurfaceContainerLow">@color/luminous_surface</item>
+        <item name="colorSurfaceContainer">@color/luminous_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/luminous_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/luminous_surface_alt</item>
+        <item name="colorSurfaceVariant">@color/luminous_surface_alt</item>
+        <item name="colorTertiary">@color/luminous_teal</item>
+        <item name="colorErrorContainer">@color/luminous_error_surface</item>
+        <item name="colorOnErrorContainer">@color/luminous_error</item>
+        <item name="colorOutlineVariant">@color/luminous_border</item>
+        <!-- Componentes no estilo do WPF -->
+        <item name="textInputStyle">@style/Luminous.Campo</item>
+        <item name="materialButtonStyle">@style/Luminous.Button.Primary</item>
+        <item name="materialButtonOutlinedStyle">@style/Luminous.Button.Outlined</item>
+        <item name="materialCardViewStyle">@style/Luminous.Card</item>
+        <item name="popupMenuStyle">@style/Luminous.Menu</item>
+        <item name="editTextStyle">@style/Luminous.EditText</item>
+        <item name="android:editTextStyle">@style/Luminous.EditText</item>
+        <item name="spinnerStyle">@style/Luminous.Spinner</item>
+        <item name="android:spinnerStyle">@style/Luminous.Spinner</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="shapeAppearanceCornerSmall">@style/Luminous.Forma.Pequena</item>
+        <item name="shapeAppearanceCornerMedium">@style/Luminous.Forma.Media</item>
+        <item name="shapeAppearanceCornerLarge">@style/Luminous.Forma.Media</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Luminous.Forma.Media</item>
+        <item name="android:colorBackground">@color/luminous_background</item>
+        <item name="android:navigationBarColor">@color/luminous_sidebar</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+
+        <!-- Dialog Styling -->
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Luminous.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Luminous.MaterialAlertDialog</item>
+    </style>
+
+    <style name="Theme.LuminousWallet" parent="Base.Theme.LuminousWallet" />
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="homologacao_scroll" type="id" />
+    <item name="voltar" type="id" />
+    <item name="titulo_homologacao" type="id" />
+    <item name="endereco" type="id" />
+    <item name="testar_conexao" type="id" />
+    <item name="resultado_api" type="id" />
+    <item name="painel_login" type="id" />
+    <item name="email_api" type="id" />
+    <item name="senha_api" type="id" />
+    <item name="entrar_api" type="id" />
+    <item name="cadastrar_api" type="id" />
+    <item name="painel_contas_api" type="id" />
+    <item name="identidade_api" type="id" />
+    <item name="atualizar_contas_api" type="id" />
+    <item name="lista_contas_api" type="id" />
+    <item name="reenviar_api" type="id" />
+    <item name="painel_familia_api" type="id" />
+    <item name="sair_api" type="id" />
+</resources>

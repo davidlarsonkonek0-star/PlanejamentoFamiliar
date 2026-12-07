@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone do app Android (arte enviada pelo Diosnei). A imagem ocupa toda a camada; o sistema recorta o formato. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/luminous_icone_fundo" />
+    <foreground android:drawable="@drawable/ic_launcher_imagem" />
+</adaptive-icon>

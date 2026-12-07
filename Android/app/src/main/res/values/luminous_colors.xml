@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Palette Luminous -->
+    <color name="luminous_background">#F3F5F8</color>
+    <color name="luminous_surface">#FFFFFF</color>
+    <color name="luminous_ink">#17243A</color>
+    <color name="luminous_muted">#536276</color>
+    <color name="luminous_border">#DFE4EA</color>
+    <color name="luminous_navy">#15243D</color>
+    <color name="luminous_teal">#0A766B</color>
+    <color name="luminous_tint">#DFF8F3</color>
+    <color name="luminous_error">#A52E38</color>
+    <color name="luminous_on_primary">#FFFFFF</color>
+
+    <!-- Financial Semantic Colors -->
+    <color name="color_receita">#0A766B</color>
+    <color name="color_despesa">#A52E38</color>
+    <color name="color_transferencia">#1976D2</color>
+    <color name="color_fatura">#5E35B1</color>
+
+    <!-- Status Tags -->
+    <color name="status_previsto">#1565C0</color>
+    <color name="status_atrasado">#C62828</color>
+    <color name="status_efetivado">#2E7D32</color>
+
+    <!-- Budget Alerts -->
+    <color name="budget_warning">#E65100</color>
+    <color name="budget_warning_bg">#FFF3E0</color>
+    <color name="budget_exceeded">#A52E38</color>
+    <color name="luminous_surface_alt">#F7F8FA</color>
+    <color name="luminous_primary">#15243D</color>
+    <color name="luminous_error_surface">#FCE9EA</color>
+    <color name="luminous_sidebar">#111C2F</color>
+    <color name="luminous_sidebar_active">#1E324C</color>
+    <color name="luminous_sidebar_raised">#19283E</color>
+    <color name="luminous_sidebar_text">#EDF2F7</color>
+    <color name="luminous_sidebar_muted">#AAB9CE</color>
+    <color name="luminous_mint">#5EEAD4</color>
+</resources>
