@@ -102,6 +102,25 @@
                     <TextBox x:Name="NovaObs" Text="{Binding NovaObservacao, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
                     <Button Content="Salvar correção" Style="{StaticResource BotaoSuave}" HorizontalAlignment="Left" Command="{Binding CorrigirCommand}"/>
                 </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Comentários" Style="{StaticResource TituloSecao}"/>
+                    <ItemsControl ItemsSource="{Binding Comentarios}" MaxHeight="150">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource SurfaceAlt}" CornerRadius="8" Padding="10,6" Margin="0,0,0,6">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource Legenda}"><Run Text="{Binding Autor, Mode=OneWay}" FontWeight="SemiBold"/> <Run Text="·"/> <Run Text="{Binding Quando, Mode=OneWay}"/></TextBlock>
+                                        <TextBlock Text="{Binding Texto}" Foreground="{DynamicResource Ink}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <DockPanel Margin="0,6,0,0">
+                        <Button DockPanel.Dock="Right" Content="Comentar" Style="{StaticResource BotaoPrimario}" Margin="8,0,0,0" Command="{Binding ComentarCommand}"/>
+                        <TextBox Text="{Binding Comentario, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Novo comentário"/>
+                    </DockPanel>
+                </StackPanel>
             </Grid>
         </Border>
     </StackPanel>

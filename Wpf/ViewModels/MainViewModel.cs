@@ -67,17 +67,14 @@ public class MainViewModel : ViewModelBase
     /// </summary>
     public IReadOnlyList<ItemMenu> Menu { get; } =
     [
-        new("Início", "inicio", "BASE"),
-        new("Contas", "contas", "BASE"),
-        new("Lançamentos", "lancamentos", "BASE"),
+        new("Início", "inicio", "BASE"), new("Contas", "contas", "BASE"), new("Lançamentos", "lancamentos", "BASE"),
         new("Transferências", "transferencias", "BASE"),
         new("Categorias", "categorias", "BASE"),
-        new("Compromissos da Casa", "compromissos", "CASA"),
-        new("Cartões e faturas", "cartoes", "PLANEJAMENTO"),
-        new("Planejamento", "planejamento", "PLANEJAMENTO"),
-        new("Metas e orçamentos", "metas", "PLANEJAMENTO"),
-        new("Relatórios e dados", "relatorios", "PLANEJAMENTO"),
-        new("Configurações", "configuracoes", "VOCÊ")
+        new("Família", "familia", "CASA"), new("Convites e pedidos", "convites", "CASA"), new("Permissões", "permissoes", "CASA"),
+        new("Compromissos da Casa", "compromissos", "CASA"), new("Gastos e reembolsos", "gastos", "CASA"), new("Histórico", "historico", "CASA"),
+        new("Cartões e faturas", "cartoes", "PLANEJAMENTO"), new("Planejamento", "planejamento", "PLANEJAMENTO"),
+        new("Metas e orçamentos", "metas", "PLANEJAMENTO"), new("Relatórios e dados", "relatorios", "PLANEJAMENTO"),
+        new("Meu perfil", "perfil", "VOCÊ"), new("Configurações", "configuracoes", "VOCÊ")
     ];
 
     public List<Escopo> Escopos { get => _escopos; set => Definir(ref _escopos, value); }
@@ -225,11 +222,17 @@ public class MainViewModel : ViewModelBase
             "lancamentos" => new LancamentosViewModel(),
             "categorias" => new CategoriasViewModel(),
             "transferencias" => new TransferenciasViewModel(),
+            "gastos" => new GastosCasaViewModel(),
+            "familia" => new FamiliaViewModel(),
+            "convites" => new ConvitesSolicitacoesViewModel(),
+            "permissoes" => new MembrosPermissoesViewModel(),
             "compromissos" => new CompromissosViewModel(),
+            "historico" => new HistoricoAuditoriaViewModel(),
             "cartoes" => new CartoesFaturasViewModel(),
             "planejamento" => new PlanejamentoViewModel(),
             "metas" => new MetasViewModel(),
             "relatorios" => new RelatoriosViewModel(),
+            "perfil" => new MeuPerfilViewModel(),
             "configuracoes" => new ConfiguracoesViewModel(this),
             _ => new InicioViewModel()
         };

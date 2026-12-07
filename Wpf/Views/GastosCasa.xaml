@@ -1,0 +1,71 @@
+<UserControl x:Class="PlanejamentoFamiliar.Wpf.Views.GastosCasaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Gastos e reembolsos" Style="{StaticResource TituloPagina}"/>
+        <TextBlock Text="Pagou algo da Casa com dinheiro seu? Registre aqui" Style="{StaticResource Legenda}" Margin="0,0,0,20"/>
+
+        <Border Style="{StaticResource Cartao}" Visibility="{Binding SemFamilia, Converter={StaticResource Visivel}}">
+            <TextBlock Style="{StaticResource Legenda}" Text="Escolha uma família no seletor da barra lateral."/>
+        </Border>
+
+        <StackPanel Visibility="{Binding EhFamilia, Converter={StaticResource Visivel}}">
+            <Border Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <TextBlock Text="Gasto da Casa pago com conta pessoal" Style="{StaticResource TituloSecao}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel><Label Content="Compromisso (opcional)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Comp}"/><ComboBox x:Name="Comp" ItemsSource="{Binding Compromissos}" SelectedItem="{Binding Compromisso}" DisplayMemberPath="Nome"/></StackPanel>
+                        <StackPanel Grid.Column="2"><Label Content="Descrição" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Desc}"/><TextBox x:Name="Desc" Text="{Binding Descricao, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                        <StackPanel Grid.Column="4"><Label Content="Paguei com" Style="{StaticResource Rotulo}" Target="{Binding ElementName=ContaP}"/><ComboBox x:Name="ContaP" ItemsSource="{Binding ContasPessoais}" SelectedItem="{Binding ContaPessoal}"/></StackPanel>
+                    </Grid>
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel><Label Content="Valor total (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=ValorG}"/><TextBox x:Name="ValorG" Text="{Binding Valor, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                        <StackPanel Grid.Column="2"><Label Content="Tipo" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Classif}"/><ComboBox x:Name="Classif" ItemsSource="{Binding Classificacoes}" SelectedItem="{Binding Classificacao}"/></StackPanel>
+                        <StackPanel Grid.Column="4"><Label Content="Dividir" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Div}"/><ComboBox x:Name="Div" ItemsSource="{Binding Divisoes}" SelectedItem="{Binding Divisao}"/></StackPanel>
+                        <StackPanel Grid.Column="6" IsEnabled="{Binding TemDivisao}"><Label Content="Parte" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Parte}"/><TextBox x:Name="Parte" Text="{Binding Parte, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                        <Button Grid.Column="8" Content="Registrar" Style="{StaticResource BotaoPrimario}" VerticalAlignment="Bottom" Command="{Binding PagarCommand}"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource Legenda}" Margin="0,10,0,0"
+                               Text="Na divisão, só a parte da Casa entra no compromisso e no reembolso; a parte pessoal fica como despesa sua."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Cartao}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource Legenda}">
+                            <Run Text="Total devido:"/> <Run Text="{Binding TotalDevido, Mode=OneWay}" FontWeight="Bold" Foreground="{DynamicResource Ink}"/>
+                        </TextBlock>
+                        <TextBlock Text="Reembolsos" Style="{StaticResource TituloSecao}" Margin="0" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding Reembolsos}" SelectedItem="{Binding Reembolso}" MaxHeight="260">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Para" Binding="{Binding Beneficiario}" Width="*"/>
+                            <DataGridTextColumn Header="Valor" Binding="{Binding Principal}" Width="120"/>
+                            <DataGridTextColumn Header="Já pago" Binding="{Binding Quitado}" Width="120"/>
+                            <DataGridTextColumn Header="Falta" Binding="{Binding Devido}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Grid Margin="0,12,0,0" Visibility="{Binding EhAdmin, Converter={StaticResource Visivel}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel><Label Content="Pagar com a conta da Casa" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Caixa}"/><ComboBox x:Name="Caixa" ItemsSource="{Binding ContasCasa}" SelectedItem="{Binding ContaCasa}"/></StackPanel>
+                        <StackPanel Grid.Column="2"><Label Content="Valor (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=ValorQ}"/><TextBox x:Name="ValorQ" Text="{Binding ValorQuitacao, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                        <Button Grid.Column="4" Content="Pagar reembolso" Style="{StaticResource BotaoPrimario}" VerticalAlignment="Bottom" Command="{Binding QuitarCommand}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>
