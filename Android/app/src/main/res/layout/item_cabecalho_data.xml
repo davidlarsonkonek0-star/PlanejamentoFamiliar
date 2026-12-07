@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="12dp"
+    android:paddingBottom="6dp"
+    android:paddingHorizontal="4dp">
+
+    <TextView
+        android:id="@+id/tv_data_cabecalho"
+        style="@style/Luminous.Text.Body"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:textColor="@color/luminous_ink"
+        tools:text="Hoje, 05 de Novembro" />
+
+    <TextView
+        android:id="@+id/tv_total_dia"
+        style="@style/Luminous.Text.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        tools:text="R$ -150,00" />
+
+</LinearLayout>
+

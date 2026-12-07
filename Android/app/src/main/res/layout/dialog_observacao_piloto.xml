@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:padding="20dp" android:orientation="vertical">
+    <TextView style="@style/Luminous.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/em_qual_tela" android:labelFor="@id/sp_tela_piloto" />
+    <Spinner android:id="@+id/sp_tela_piloto" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+    <TextView style="@style/Luminous.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/impacto_piloto" android:labelFor="@id/sp_impacto_piloto" />
+    <Spinner android:id="@+id/sp_impacto_piloto" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+    <TextView style="@style/Luminous.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/relato_piloto" />
+    <EditText android:id="@+id/et_relato_piloto" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="textCapSentences|textMultiLine" android:minLines="3" android:maxLines="6" android:maxLength="2000"
+        android:gravity="top" android:hint="@string/relato_piloto_exemplo" />
+</LinearLayout>
+</ScrollView>

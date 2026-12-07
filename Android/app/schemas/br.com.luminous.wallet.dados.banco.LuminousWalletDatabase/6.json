@@ -1,0 +1,1011 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 6,
+    "identityHash": "4ee5525f87432385bb4a6e3c181ebd62",
+    "entities": [
+      {
+        "tableName": "contas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nome` TEXT NOT NULL, `tipo` TEXT NOT NULL, `saldo_inicial` INTEGER NOT NULL, `arquivada` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "saldoInicial",
+            "columnName": "saldo_inicial",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "arquivada",
+            "columnName": "arquivada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_contas_nome_proprietario_id",
+            "unique": false,
+            "columnNames": [
+              "nome",
+              "proprietario_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_contas_nome_proprietario_id` ON `${TABLE_NAME}` (`nome`, `proprietario_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "categorias",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nome` TEXT NOT NULL, `tipo` TEXT NOT NULL, `arquivada` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "arquivada",
+            "columnName": "arquivada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_categorias_nome_tipo_proprietario_id",
+            "unique": false,
+            "columnNames": [
+              "nome",
+              "tipo",
+              "proprietario_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_categorias_nome_tipo_proprietario_id` ON `${TABLE_NAME}` (`nome`, `tipo`, `proprietario_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "lancamentos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `tipo` TEXT NOT NULL, `valor` INTEGER NOT NULL, `data` TEXT NOT NULL, `situacao` TEXT NOT NULL, `conta_id` TEXT, `conta_destino_id` TEXT, `cartao_id` TEXT, `fatura_id` TEXT, `categoria_id` TEXT, `plano_parcelas_id` TEXT, `recorrencia_id` TEXT, `numero_parcela` INTEGER, `total_parcelas` INTEGER, `descricao` TEXT, `excluido` INTEGER NOT NULL, `chave_idempotencia` TEXT, `proprietario_id` TEXT NOT NULL, `encargos` INTEGER NOT NULL DEFAULT 0, `ajuste_saldo` INTEGER NOT NULL DEFAULT 0, `vinculo_id` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "valor",
+            "columnName": "valor",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "data",
+            "columnName": "data",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "situacao",
+            "columnName": "situacao",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contaId",
+            "columnName": "conta_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "contaDestinoId",
+            "columnName": "conta_destino_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cartaoId",
+            "columnName": "cartao_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "faturaId",
+            "columnName": "fatura_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categoriaId",
+            "columnName": "categoria_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "planoParcelasId",
+            "columnName": "plano_parcelas_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "recorrenciaId",
+            "columnName": "recorrencia_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "numeroParcela",
+            "columnName": "numero_parcela",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "totalParcelas",
+            "columnName": "total_parcelas",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "descricao",
+            "columnName": "descricao",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "excluido",
+            "columnName": "excluido",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chaveIdempotencia",
+            "columnName": "chave_idempotencia",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encargos",
+            "columnName": "encargos",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "ajusteSaldo",
+            "columnName": "ajuste_saldo",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "vinculoId",
+            "columnName": "vinculo_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lancamentos_data",
+            "unique": false,
+            "columnNames": [
+              "data"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_data` ON `${TABLE_NAME}` (`data`)"
+          },
+          {
+            "name": "index_lancamentos_conta_id_data",
+            "unique": false,
+            "columnNames": [
+              "conta_id",
+              "data"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_conta_id_data` ON `${TABLE_NAME}` (`conta_id`, `data`)"
+          },
+          {
+            "name": "index_lancamentos_conta_destino_id_data",
+            "unique": false,
+            "columnNames": [
+              "conta_destino_id",
+              "data"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_conta_destino_id_data` ON `${TABLE_NAME}` (`conta_destino_id`, `data`)"
+          },
+          {
+            "name": "index_lancamentos_excluido_data",
+            "unique": false,
+            "columnNames": [
+              "excluido",
+              "data"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_excluido_data` ON `${TABLE_NAME}` (`excluido`, `data`)"
+          },
+          {
+            "name": "index_lancamentos_categoria_id_data",
+            "unique": false,
+            "columnNames": [
+              "categoria_id",
+              "data"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_categoria_id_data` ON `${TABLE_NAME}` (`categoria_id`, `data`)"
+          },
+          {
+            "name": "index_lancamentos_fatura_id",
+            "unique": false,
+            "columnNames": [
+              "fatura_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_fatura_id` ON `${TABLE_NAME}` (`fatura_id`)"
+          },
+          {
+            "name": "index_lancamentos_vinculo_id",
+            "unique": false,
+            "columnNames": [
+              "vinculo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_vinculo_id` ON `${TABLE_NAME}` (`vinculo_id`)"
+          },
+          {
+            "name": "index_lancamentos_cartao_id",
+            "unique": false,
+            "columnNames": [
+              "cartao_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lancamentos_cartao_id` ON `${TABLE_NAME}` (`cartao_id`)"
+          },
+          {
+            "name": "index_lancamentos_chave_idempotencia",
+            "unique": true,
+            "columnNames": [
+              "chave_idempotencia"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_lancamentos_chave_idempotencia` ON `${TABLE_NAME}` (`chave_idempotencia`)"
+          },
+          {
+            "name": "index_lancamentos_recorrencia_id_data",
+            "unique": true,
+            "columnNames": [
+              "recorrencia_id",
+              "data"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_lancamentos_recorrencia_id_data` ON `${TABLE_NAME}` (`recorrencia_id`, `data`)"
+          },
+          {
+            "name": "index_lancamentos_plano_parcelas_id_numero_parcela",
+            "unique": true,
+            "columnNames": [
+              "plano_parcelas_id",
+              "numero_parcela"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_lancamentos_plano_parcelas_id_numero_parcela` ON `${TABLE_NAME}` (`plano_parcelas_id`, `numero_parcela`)"
+          }
+        ]
+      },
+      {
+        "tableName": "cartoes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nome` TEXT NOT NULL, `limite` INTEGER NOT NULL, `dia_fechamento` INTEGER NOT NULL, `dia_vencimento` INTEGER NOT NULL, `conta_pagamento_padrao_id` TEXT, `arquivado` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "limite",
+            "columnName": "limite",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diaFechamento",
+            "columnName": "dia_fechamento",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diaVencimento",
+            "columnName": "dia_vencimento",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contaPagamentoPadraoId",
+            "columnName": "conta_pagamento_padrao_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "arquivado",
+            "columnName": "arquivado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "faturas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `cartao_id` TEXT NOT NULL, `mes_referencia` TEXT NOT NULL, `data_fechamento` TEXT NOT NULL, `data_vencimento` TEXT NOT NULL, `status` TEXT NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cartaoId",
+            "columnName": "cartao_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mesReferencia",
+            "columnName": "mes_referencia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataFechamento",
+            "columnName": "data_fechamento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataVencimento",
+            "columnName": "data_vencimento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_faturas_cartao_id_mes_referencia",
+            "unique": true,
+            "columnNames": [
+              "cartao_id",
+              "mes_referencia"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_faturas_cartao_id_mes_referencia` ON `${TABLE_NAME}` (`cartao_id`, `mes_referencia`)"
+          }
+        ]
+      },
+      {
+        "tableName": "planos_parcelas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `valor_total` INTEGER NOT NULL, `quantidade_parcelas` INTEGER NOT NULL, `data_primeira_parcela` TEXT NOT NULL, `conta_id` TEXT, `cartao_id` TEXT, `categoria_id` TEXT, `descricao` TEXT, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "valorTotal",
+            "columnName": "valor_total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantidadeParcelas",
+            "columnName": "quantidade_parcelas",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataPrimeiraParcela",
+            "columnName": "data_primeira_parcela",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contaId",
+            "columnName": "conta_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cartaoId",
+            "columnName": "cartao_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categoriaId",
+            "columnName": "categoria_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "descricao",
+            "columnName": "descricao",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "recorrencias",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `descricao` TEXT NOT NULL, `tipo` TEXT NOT NULL, `valor` INTEGER NOT NULL, `frequencia` TEXT NOT NULL, `conta_id` TEXT, `cartao_id` TEXT, `categoria_id` TEXT, `data_inicio` TEXT NOT NULL, `data_fim` TEXT, `ativa` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descricao",
+            "columnName": "descricao",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "valor",
+            "columnName": "valor",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frequencia",
+            "columnName": "frequencia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contaId",
+            "columnName": "conta_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cartaoId",
+            "columnName": "cartao_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categoriaId",
+            "columnName": "categoria_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dataInicio",
+            "columnName": "data_inicio",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataFim",
+            "columnName": "data_fim",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ativa",
+            "columnName": "ativa",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "orcamentos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `mes_referencia` TEXT NOT NULL, `categoria_id` TEXT NOT NULL, `limite` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mesReferencia",
+            "columnName": "mes_referencia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "categoriaId",
+            "columnName": "categoria_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "limite",
+            "columnName": "limite",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_orcamentos_mes_referencia_categoria_id",
+            "unique": true,
+            "columnNames": [
+              "mes_referencia",
+              "categoria_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_orcamentos_mes_referencia_categoria_id` ON `${TABLE_NAME}` (`mes_referencia`, `categoria_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "metas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nome` TEXT NOT NULL, `valor_alvo` INTEGER NOT NULL, `prazo` TEXT, `arquivada` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "valorAlvo",
+            "columnName": "valor_alvo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "prazo",
+            "columnName": "prazo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "arquivada",
+            "columnName": "arquivada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "aportes_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `meta_id` TEXT NOT NULL, `valor` INTEGER NOT NULL, `data` TEXT NOT NULL, `lancamento_origem_id` TEXT, `proprietario_id` TEXT NOT NULL, `conta_reserva_id` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metaId",
+            "columnName": "meta_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "valor",
+            "columnName": "valor",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "data",
+            "columnName": "data",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lancamentoOrigemId",
+            "columnName": "lancamento_origem_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contaReservaId",
+            "columnName": "conta_reserva_id",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_aportes_meta_meta_id",
+            "unique": false,
+            "columnNames": [
+              "meta_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_aportes_meta_meta_id` ON `${TABLE_NAME}` (`meta_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "auditoria",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `entidade` TEXT NOT NULL, `entidade_id` TEXT NOT NULL, `operacao` TEXT NOT NULL, `antes` TEXT, `depois` TEXT, `instante` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entidade",
+            "columnName": "entidade",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entidadeId",
+            "columnName": "entidade_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operacao",
+            "columnName": "operacao",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "antes",
+            "columnName": "antes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "depois",
+            "columnName": "depois",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "instante",
+            "columnName": "instante",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_auditoria_entidade_entidade_id",
+            "unique": false,
+            "columnNames": [
+              "entidade",
+              "entidade_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_auditoria_entidade_entidade_id` ON `${TABLE_NAME}` (`entidade`, `entidade_id`)"
+          },
+          {
+            "name": "index_auditoria_instante",
+            "unique": false,
+            "columnNames": [
+              "instante"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_auditoria_instante` ON `${TABLE_NAME}` (`instante`)"
+          }
+        ]
+      },
+      {
+        "tableName": "backups_metadados",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `versao_esquema` INTEGER NOT NULL, `instante` INTEGER NOT NULL, `checksum` TEXT NOT NULL, `criptografado` INTEGER NOT NULL, `proprietario_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versaoEsquema",
+            "columnName": "versao_esquema",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "instante",
+            "columnName": "instante",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "checksum",
+            "columnName": "checksum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "criptografado",
+            "columnName": "criptografado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proprietarioId",
+            "columnName": "proprietario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "outbox_commands",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `idempotency_key` TEXT NOT NULL, `local_number` INTEGER NOT NULL, `command_json` TEXT NOT NULL, `state` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idempotencyKey",
+            "columnName": "idempotency_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localNumber",
+            "columnName": "local_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "commandJson",
+            "columnName": "command_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "sync_state",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `area_id` TEXT NOT NULL, `device_id` TEXT NOT NULL, `write_generation` INTEGER NOT NULL, `last_financial_revision` INTEGER NOT NULL, `changelog_cursor` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "areaId",
+            "columnName": "area_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "writeGeneration",
+            "columnName": "write_generation",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastFinancialRevision",
+            "columnName": "last_financial_revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "changelogCursor",
+            "columnName": "changelog_cursor",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4ee5525f87432385bb4a6e3c181ebd62')"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@drawable/ic_home"
+        android:title="@string/menu_inicio" />
+    <item
+        android:id="@+id/nav_lancamentos"
+        android:icon="@drawable/ic_list"
+        android:title="@string/menu_lancamentos" />
+    <item
+        android:id="@+id/nav_familia"
+        android:icon="@drawable/ic_people"
+        android:title="@string/menu_familia" />
+    <item
+        android:id="@+id/nav_planejar"
+        android:icon="@drawable/ic_chart"
+        android:title="@string/menu_planejar" />
+    <item
+        android:id="@+id/nav_mais"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/menu_mais" />
+</menu>
+

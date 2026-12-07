@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Identificação e Navegação -->
+    <string name="desbloquear_perfil">Unlock</string>
+    <string name="menu_inicio">Home</string>
+    <string name="menu_lancamentos">Transactions</string>
+    <string name="menu_cartoes">Cards</string>
+    <string name="menu_planejar">Planning</string>
+    <string name="menu_mais">Profile</string>
+    <string name="menu_familia">Family</string>
+
+    <!-- Ações Gerais -->
+    <string name="salvar">Save</string>
+    <string name="salvando">Saving…</string>
+    <string name="cancelar">Cancel</string>
+    <string name="confirmar">Confirm</string>
+    <string name="fechar">Close</string>
+    <string name="editar">Edit</string>
+    <string name="arquivar">Archive</string>
+    <string name="reativar">Reactivate</string>
+    <string name="excluir">Delete</string>
+    <string name="restaurar">Restore</string>
+    <string name="nome">Name</string>
+    <string name="tipo">Type</string>
+
+    <!-- Onboarding e Primeiros Passos -->
+    <string name="primeira_conta_titulo">Let\'s set up your first account</string>
+    <string name="primeira_conta_texto">Add a wallet or bank account with your current balance. Initial categories are ready for you to organize your finances.</string>
+    <string name="configurar_primeira_conta">Configure my first account</string>
+    <string name="ajuda_primeira_conta">Name your account and enter your current balance. Then log transactions as they happen.</string>
+    <string name="ajuda_editar_conta">Change name or account type. Use Adjust Balance to update available funds.</string>
+    <string name="ajuda_categoria">Organize transactions your way. Archiving a category keeps your past history safe.</string>
+
+    <!-- Cadastro e Gestão de Contas/Categorias -->
+    <string name="saldo_inicial">Current balance (R$)</string>
+    <string name="valor_exemplo">e.g., 1,250.50 or -150.00</string>
+    <string name="nova_conta">New account</string>
+    <string name="editar_conta">Edit account</string>
+    <string name="nova_categoria">New category</string>
+    <string name="editar_categoria">Edit category</string>
+    <string name="contas">Accounts</string>
+    <string name="categorias">Categories</string>
+    <string name="gerenciar_contas">Manage accounts</string>
+    <string name="gerenciar_categorias">Manage categories</string>
+    <string name="mostrar_arquivadas">Show archived</string>
+    <string name="nome_arquivado">%1$s (archived)</string>
+    <string name="nenhum_cadastro">No items found.</string>
+    <string name="confirmar_arquivo">Archive %1$s? History and balances will be preserved, and you can reactivate anytime.</string>
+    <string name="confirmar_reativacao">Reactivate %1$s for new transactions?</string>
+
+    <!-- Movimentações e Lançamentos -->
+    <string name="novo_lancamento">New transaction</string>
+    <string name="editar_lancamento">Edit transaction</string>
+    <string name="todas_contas">All accounts</string>
+    <string name="todas_categorias">All categories</string>
+    <string name="filtrar_conta">Filter by account</string>
+    <string name="filtrar_categoria">Filter by category</string>
+    <string name="confirmar_exclusao">Send transaction to trash? You can restore it whenever you want.</string>
+    <string name="mes_anterior">Previous month</string>
+    <string name="mes_seguinte">Next month</string>
+    <string name="movimento_compromissos">Commitments</string>
+    <string name="movimento_recorrencias">Recurring</string>
+    <string name="movimento_lixeira">Trash</string>
+    <string name="movimento_limpar_filtros">Clear filters</string>
+    <string name="opcoes_lancamento">Transaction options</string>
+    <string-array name="tipos_conta"><item>Wallet</item><item>Bank account</item><item>Savings</item></string-array>
+    <string-array name="tipos_categoria"><item>Income</item><item>Expense</item></string-array>
+
+    <!-- Alertas e Notificações do Sistema -->
+    <string name="aviso_saldo_negativo">Warning: Accounts with negative balance. Check transactions to avoid fees.</string>
+    <string name="alerta_orcamento_aviso">%1$s is at %2$d%% of this month\'s budget.</string>
+    <string name="alerta_orcamento_excedido">Warning: You exceeded %1$s budget by %2$s.</string>
+    <string name="taxa_poupanca_sucesso">Monthly Savings Rate: %1$s%%</string>
+    <string name="taxa_poupanca_deficit">Deficit Result (%1$s%%)\nThis month expenses exceeded income by %2$s.</string>
+
+    <!-- Módulo de Família e Governança -->
+    <string name="livro_da_casa">Household Ledger</string>
+    <string name="familia_subtitulo">Shared household budget and expense allocation</string>
+    <string name="total_gastos_casa">Total Household Expenses (This Month)</string>
+    <string name="minha_contribuicao">My Contribution</string>
+    <string name="reembolsos_pendentes">Pending Reimbursements</string>
+    <string name="gasto_coletivo">Shared Expense</string>
+    <string name="acertar_contas">Settle Up</string>
+    <string name="pedir_entrada_codigo_qr">Request Join via Code or QR Code</string>
+    <string name="despesas_da_casa">Household Expenses</string>
+    <string name="sem_registros_coletivos">No shared records</string>
+    <string name="instrucao_registros_coletivos">Add a shared expense or connect to a family to track household budgeting.</string>
+    <string name="familia_apenas_homologacao">Shared area is available in test mode. Personal wallet works on this device.</string>
+    <string name="familia_descricao_homologacao">Sign in to open families or track join requests. Access requires administrator approval.</string>
+    <string name="familia_encontrar">Find family</string>
+    <string name="familia_pedir_com_codigo">Request join via code or QR Code</string>
+    <string name="familia_minhas_familias">My families and requests</string>
+    <string name="familia_codigo_ajuda">Paste invite code from admin. Your request will await approval.</string>
+    <string name="familia_login_para_pedido">Sign in to use family invite code.</string>
+    <string name="familia_consultando">Checking family memberships…</string>
+    <string name="familia_consulta_pendente">Could not check memberships. Tap Refresh to try again.</string>
+    <string name="familia_sem_vinculo">You do not have an active family yet. Search or use an invite code to join.</string>
+    <string name="familia_selecione">Select a family to see commitments and approved balances.</string>
+    <string name="familia_sem_compromissos">No pending commitments for your account in this family.</string>
+    <string name="familia_busca_vazia">No family found. If you received an invite, use Request join via Code or QR.</string>
+    <string name="familia_caixa_resumo">Household Funds</string>
+    <string name="familia_caixa_saldo">Fund balance · %1$s</string>
+    <string name="familia_caixa_compromissos">Open commitments · %1$s</string>
+    <string name="familia_caixa_reembolsos">Reimbursements due · %1$s</string>
+    <string name="governanca_aviso_pedido">Join request sent successfully. Pending approval by Family Administrator.</string>
+    <string name="acerto_contas_aviso_bilateral">Settlement sent. Balance remains Pending Acceptance until creditor or admin confirms receipt.</string>
+
+    <!-- Perfil, Preferências e Piloto -->
+    <string name="perfil_e_seguranca">Profile and security</string>
+    <string name="perfil_cadastros">Registrations</string>
+    <string name="perfil_preferencias">Preferences</string>
+    <string name="perfil_tema_escuro">Dark Mode</string>
+    <string name="idioma_app_titulo">App Language</string>
+    <string name="idioma_app_subtitulo">Select the app display language</string>
+    <string name="idioma_portugues">Portuguese (Brazil)</string>
+    <string name="idioma_ingles">English</string>
+    <string name="idioma_padrao_sistema">System default</string>
+    <string name="piloto_titulo">Your pilot</string>
+    <string name="piloto_versao" tools:ignore="Plurals">Version %1$s · %2$d feedback notes on this device</string>
+    <string name="piloto_local">Each device keeps its own records. Feedback notes stay local until exported.</string>
+    <string name="guia_piloto">Pilot Guide</string>
+    <string name="anotar_observacao">Log feedback</string>
+    <string name="exportar_observacoes">Export pilot feedback</string>
+    <string name="em_qual_tela">On which screen?</string>
+    <string name="impacto_piloto">Impact on usage?</string>
+    <string name="relato_piloto">What happened and what did you expect?</string>
+    <string name="relato_piloto_exemplo">e.g., took longer to find account when adding transaction.</string>
+    <string name="observacao_vazia">Describe issue or suggestion.</string>
+    <string name="falha_observacao">Could not save. Your text is preserved to try again.</string>
+    <string name="guia_piloto_texto">Daily testing guide:\n\n1. Set up accounts with today balance and adjust categories in Profile → Manage categories.\n\n2. Log income and expenses as they happen. Use Scheduled for future items.\n\n3. To correct values, tap Edit. Trash allows restoring accidental deletions.\n\n4. For credit cards, log purchases and invoice payments. Invoice payments do not duplicate expenses.\n\n5. At end of day, check balances and log feedback notes.\n\n6. Export a .lwb backup weekly to keep data safe.</string>
+
+    <!-- Conta Luminous e Sincronização Remota -->
+    <string name="conta_luminous_criar">Create Luminous account</string>
+    <string name="conta_luminous_existente">Already have a Luminous account</string>
+    <string name="conta_luminous_local">Use only on this device</string>
+    <string name="conta_luminous_orientacao">Use the same email and password in app and web dashboard. In test mode, use test credentials.</string>
+    <string name="conta_luminous_email">Account Email</string>
+    <string name="conta_luminous_senha">Luminous Account Password</string>
+    <string name="conta_luminous_senha_regra">Password must be between 12 and 128 characters.</string>
+    <string name="conta_luminous_informe_senha">Enter Luminous account password.</string>
+    <string name="conta_luminous_email_invalido">Enter a valid email address.</string>
+    <string name="conta_luminous_vincular">Link Luminous account</string>
+    <string name="conta_luminous_usar_senha">Use Luminous account password</string>
+    <string name="conta_luminous_entrar">Sign in with Luminous account</string>
+    <string name="conta_luminous_vinculada">Account linked · %1$s</string>
+    <string name="conta_luminous_entrar_existente">If you already registered with this email, select \'Already have a Luminous account\'.</string>
+    <string name="conta_luminous_cadastro_confirmado">Account created! Sign in with your email and password to continue.</string>
+    <string name="conta_luminous_atalho_pin">PIN unlocks app securely on this device even offline.</string>
+    <string name="conta_esqueci_pin">Forgot my PIN</string>
+    <string name="conta_esqueci_senha">Forgot my password</string>
+    <string name="conta_redefinir_pin">Reset local PIN</string>
+    <string name="conta_redefinir_pin_ajuda">Confirm linked account password and choose a new PIN. Data will be preserved.</string>
+    <string name="conta_recuperar_pin_local">Profile works on this device only. Use biometrics if enabled. PIN reset requires linked account.</string>
+    <string name="conta_recuperar_senha_indisponivel">Password recovery unavailable in test mode. Use local PIN or biometrics to access wallet.</string>
+    <string name="conta_pin_redefinido">Local PIN reset successfully.</string>
+    <string name="estado_salvo_local">Data saved on this device.</string>
+    <string name="estado_aguardando_envio">Awaiting server confirmation.</string>
+    <string name="conta_entrar_oidc">Sign in with provider</string>
+    <string name="conta_oidc_cancelado">Finish in the browser or start signing in again.</string>
+    <string name="conta_oidc_repetir">Could not complete sign-in. Start again in the browser.</string>
+</resources>

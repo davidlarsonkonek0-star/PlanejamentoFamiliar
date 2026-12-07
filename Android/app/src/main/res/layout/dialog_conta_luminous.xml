@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="8dp">
+
+        <include
+            android:id="@+id/conta_luminous"
+            layout="@layout/campos_conta_luminous" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/novo_pin_conta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Novo PIN local"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/pin_recuperacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="numberPassword"
+                android:maxLength="128"
+                android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/confirma_pin_conta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Confirme o novo PIN"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/confirmacao_pin_recuperacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="numberPassword"
+                android:maxLength="128"
+                android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/esqueci_senha_conta"
+            style="@style/Luminous.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/conta_esqueci_senha" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/entrar_oidc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/conta_entrar_oidc"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/erro_conta"
+            style="@style/Luminous.Text.Error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite" />
+    </LinearLayout>
+</ScrollView>

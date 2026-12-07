@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Typography -->
+    <style name="Luminous.Text.Body" parent="android:Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyMedium</item>
+        <item name="android:textColor">@color/luminous_ink</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="Luminous.Text.Title" parent="Luminous.Text.Body">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Luminous.Text.Section" parent="Luminous.Text.Body">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Luminous.Text.Amount" parent="Luminous.Text.Title">
+        <item name="android:textSize">32sp</item>
+    </style>
+
+    <style name="Luminous.Text.Muted" parent="Luminous.Text.Body">
+        <item name="android:textColor">@color/luminous_muted</item>
+    </style>
+
+    <style name="Luminous.Text.Caption" parent="Luminous.Text.Muted">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Luminous.Text.Error" parent="Luminous.Text.Body">
+        <item name="android:textColor">@color/luminous_error</item>
+    </style>
+
+    <!-- Buttons -->
+    <style name="Luminous.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/luminous_touch_target</item>
+        <item name="cornerRadius">@dimen/luminous_button_radius</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- BotaoSuave do WPF: fundo verde-claro e texto verde -->
+    <style name="Luminous.Button.Teal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/luminous_touch_target</item>
+        <item name="cornerRadius">@dimen/luminous_button_radius</item>
+        <item name="backgroundTint">@color/luminous_tint</item>
+        <item name="android:textColor">@color/luminous_teal</item>
+        <item name="iconTint">@color/luminous_teal</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- BotaoPerigo do WPF -->
+    <style name="Luminous.Button.Danger" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/luminous_touch_target</item>
+        <item name="cornerRadius">@dimen/luminous_button_radius</item>
+        <item name="backgroundTint">@color/luminous_error_surface</item>
+        <item name="android:textColor">@color/luminous_error</item>
+        <item name="iconTint">@color/luminous_error</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Botão padrão do WPF: fundo SurfaceAlt com borda Line -->
+    <style name="Luminous.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/luminous_touch_target</item>
+        <item name="cornerRadius">@dimen/luminous_button_radius</item>
+        <item name="backgroundTint">@color/luminous_surface_alt</item>
+        <item name="strokeColor">@color/luminous_border</item>
+        <item name="android:textColor">@color/luminous_ink</item>
+        <item name="iconTint">@color/luminous_ink</item>
+    </style>
+
+    <style name="Luminous.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/luminous_touch_target</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textColor">@color/luminous_teal</item>
+    </style>
+
+    <!-- Cards -->
+    <style name="Luminous.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">@dimen/luminous_card_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/luminous_surface</item>
+        <item name="strokeColor">@color/luminous_border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- Material Dialog Theme Override -->
+    <style name="ThemeOverlay.Luminous.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/luminous_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/luminous_surface</item>
+        <item name="colorOnSurface">@color/luminous_ink</item>
+        <item name="colorOnSurfaceVariant">@color/luminous_muted</item>
+        <item name="colorPrimary">@color/luminous_teal</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Luminous.Dialog.Title</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/Luminous.Dialog.Body</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Luminous.Dialog.Botao.Primario</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Luminous.Dialog.Botao</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Luminous.Button.Text</item>
+        <item name="android:textColorPrimary">@color/luminous_ink</item>
+        <item name="android:textColorSecondary">@color/luminous_muted</item>
+        <item name="android:editTextColor">@color/luminous_ink</item>
+        <item name="android:textColorHint">@color/luminous_muted</item>
+        <item name="shapeAppearanceOverlay">@style/Luminous.Forma.Dialogo</item>
+        <item name="backgroundTint">@color/luminous_surface</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="materialButtonOutlinedStyle">@style/Luminous.Button.Outlined</item>
+        <item name="materialButtonStyle">@style/Luminous.Button.Primary</item>
+        <item name="editTextStyle">@style/Luminous.EditText</item>
+        <item name="android:editTextStyle">@style/Luminous.EditText</item>
+        <item name="spinnerStyle">@style/Luminous.Spinner</item>
+        <item name="android:spinnerStyle">@style/Luminous.Spinner</item>
+        <item name="textInputStyle">@style/Luminous.Campo</item>
+    </style>
+
+    <style name="Luminous.Dialog.Title" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textColor">@color/luminous_ink</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Luminous.Dialog.Body" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textColor">@color/luminous_muted</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="Luminous.BottomNav.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">11sp</item>
+    </style>
+    <!-- Botões dos diálogos: OK = BotaoPrimario, Cancelar = botão padrão (como Pergunta.cs do WPF) -->
+    <style name="Luminous.Dialog.Botao.Primario" parent="Widget.Material3.Button">
+        <item name="cornerRadius">@dimen/luminous_button_radius</item>
+        <item name="backgroundTint">@color/luminous_primary</item>
+        <item name="android:textColor">@color/luminous_on_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+    <style name="Luminous.Dialog.Botao" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">@dimen/luminous_button_radius</item>
+        <item name="backgroundTint">@color/luminous_surface_alt</item>
+        <item name="strokeColor">@color/luminous_border</item>
+        <item name="android:textColor">@color/luminous_ink</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+    <!-- Campos de texto: fundo SurfaceAlt, borda Line, borda Accent quando focado, cantos 8 -->
+    <style name="Luminous.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/luminous_surface_alt</item>
+        <item name="boxStrokeColor">@color/luminous_campo_borda</item>
+        <item name="hintTextColor">@color/luminous_teal</item>
+        <item name="boxCornerRadiusTopStart">@dimen/luminous_field_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/luminous_field_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/luminous_field_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/luminous_field_radius</item>
+        <item name="endIconTint">@color/luminous_muted</item>
+    </style>
+    <!-- Menus suspensos -->
+    <style name="Luminous.Menu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_menu</item>
+    </style>
+    <!-- Formas -->
+    <style name="Luminous.Forma.Pequena" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/luminous_button_radius</item>
+    </style>
+    <style name="Luminous.Forma.Media" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/luminous_card_radius</item>
+    </style>
+    <style name="Luminous.Forma.Dialogo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/luminous_dialog_radius</item>
+    </style>
+    <style name="Luminous.BottomNav.Indicador" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/luminous_sidebar_active</item>
+        <item name="shapeAppearance">@style/Luminous.Forma.Pequena</item>
+    </style>
+    <!-- Campos simples (EditText) e listas (Spinner) com a caixa do WPF -->
+    <style name="Luminous.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/bg_campo</item>
+        <item name="android:minHeight">@dimen/luminous_touch_target</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textColor">@color/luminous_ink</item>
+        <item name="android:textColorHint">@color/luminous_muted</item>
+    </style>
+    <style name="Luminous.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/bg_spinner</item>
+        <item name="android:minHeight">@dimen/luminous_touch_target</item>
+        <item name="android:paddingEnd">36dp</item>
+        <item name="android:popupBackground">@drawable/bg_menu</item>
+    </style>
+</resources>

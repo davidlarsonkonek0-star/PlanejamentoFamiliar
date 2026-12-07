@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/luminous_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/luminous_screen_padding">
+
+        <!-- Top Header -->
+        <TextView
+            android:id="@+id/tv_titulo"
+            style="@style/Luminous.Text.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Luminous Wallet" />
+
+        <TextView
+            android:id="@+id/tv_mes_inicio"
+            style="@style/Luminous.Text.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Loader Informativo -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp"
+            app:indicatorColor="@color/luminous_teal"
+            app:trackColor="@color/luminous_border" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_primeira_conta"
+            style="@style/Luminous.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Luminous.Text.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/primeira_conta_titulo" />
+
+                <TextView
+                    style="@style/Luminous.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="12dp"
+                    android:text="@string/primeira_conta_texto" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_primeira_conta"
+                    style="@style/Luminous.Button.Teal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/configurar_primeira_conta" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card Navy Principal: Saldo Total -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/luminous_sidebar"
+            app:cardCornerRadius="@dimen/luminous_card_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/luminous_sidebar_raised"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/luminous_screen_padding">
+
+                <TextView
+                    style="@style/Luminous.Text.Muted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Saldo Total Geral"
+                    android:textColor="@color/luminous_sidebar_muted" />
+
+                <TextView
+                    android:id="@+id/tv_saldo_total"
+                    style="@style/Luminous.Text.Amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:textColor="@color/luminous_sidebar_text"
+                    tools:text="R$ 2.429,50" />
+
+                <TextView
+                    android:id="@+id/tv_aviso_saldo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="Há contas com saldo negativo."
+                    android:textColor="#FFCF9C"
+                    android:visibility="gone" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/luminous_sidebar_active" />
+
+                <LinearLayout
+                    android:id="@+id/row_resumo_mes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Luminous.Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Receitas do Mês"
+                            android:textColor="@color/luminous_sidebar_muted" />
+
+                        <TextView
+                            android:id="@+id/tv_receitas_mes"
+                            style="@style/Luminous.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textColor="@color/luminous_mint"
+                            tools:text="R$ 3.000,00" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Luminous.Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Despesas do Mês"
+                            android:textColor="@color/luminous_sidebar_muted" />
+
+                        <TextView
+                            android:id="@+id/tv_despesas_mes"
+                            style="@style/Luminous.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textColor="#F08B91"
+                            tools:text="R$ 1.650,50" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Luminous.Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Resultado"
+                            android:textColor="@color/luminous_sidebar_muted" />
+
+                        <TextView
+                            android:id="@+id/tv_resultado_mes"
+                            style="@style/Luminous.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textColor="@color/luminous_sidebar_text"
+                            tools:text="R$ 1.349,50" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card Alerta de Orçamento (Exibido dinamicamente se houver) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_alerta_orcamento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/budget_warning_bg"
+            app:cardCornerRadius="@dimen/luminous_card_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/budget_warning"
+            app:strokeWidth="1dp"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/luminous_card_padding"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_clock"
+                    app:tint="@color/budget_warning" />
+
+                <TextView
+                    android:id="@+id/tv_texto_alerta"
+                    style="@style/Luminous.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/budget_warning"
+                    tools:text="Moradia está em 92% do orçamento de novembro." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Botão Novo Lançamento Rápido -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_novo_lancamento"
+            style="@style/Luminous.Button.Teal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Novo Lançamento Rápido"
+            app:icon="@drawable/ic_add" />
+
+        <!-- Seção: Últimos Lançamentos -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                style="@style/Luminous.Text.Section"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Últimos Lançamentos" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_ver_todos"
+                style="@style/Luminous.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ver todos" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/container_ultimos_lancamentos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_sem_lancamentos"
+            style="@style/Luminous.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginBottom="8dp"
+                    android:src="@drawable/ic_list"
+                    app:tint="@color/luminous_muted"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/tv_sem_lancamentos"
+                    style="@style/Luminous.Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Nenhum lançamento registrado ainda neste mês." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

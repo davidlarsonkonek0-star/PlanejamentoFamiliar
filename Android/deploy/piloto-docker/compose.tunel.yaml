@@ -1,0 +1,15 @@
+services:
+  tunel:
+    image: cloudflare/cloudflared:2026.11.0
+    command: ["tunnel", "--no-autoupdate", "run", "--token-file", "/run/secrets/tunel"]
+    depends_on:
+      proxy:
+        condition: service_started
+    secrets: [tunel]
+    networks: [entrada]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+
+secrets:
+  tunel:
+    file: ./local/tunel.token

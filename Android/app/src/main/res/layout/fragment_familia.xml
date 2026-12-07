@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/luminous_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/luminous_screen_padding">
+
+        <TextView
+            style="@style/Luminous.Text.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_familia" />
+
+        <TextView
+            android:id="@+id/familia_descricao"
+            style="@style/Luminous.Text.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/familia_apenas_homologacao" />
+
+        <LinearLayout
+            android:id="@+id/familia_acesso_remoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/abrir_familia_remota"
+                style="@style/Luminous.Button.Teal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/familia_minhas_familias" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/encontrar_familia"
+                style="@style/Luminous.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/familia_encontrar" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pedir_entrada_familia"
+                style="@style/Luminous.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/familia_pedir_com_codigo" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

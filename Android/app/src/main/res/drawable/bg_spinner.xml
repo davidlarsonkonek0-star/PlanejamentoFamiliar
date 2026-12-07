@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lista de opções (ComboBox do WPF): mesma caixa dos campos com a seta à direita -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_campo" />
+    <item android:drawable="@drawable/ic_seta_baixo" android:gravity="end|center_vertical" android:right="12dp" />
+</layer-list>

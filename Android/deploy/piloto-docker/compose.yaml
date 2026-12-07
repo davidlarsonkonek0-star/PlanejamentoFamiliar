@@ -1,0 +1,115 @@
+name: luminous-piloto
+
+services:
+  banco:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: luminous_piloto
+      POSTGRES_USER: luminous
+      POSTGRES_PASSWORD_FILE: /run/secrets/banco_senha
+    secrets: [banco_senha]
+    volumes:
+      - banco:/var/lib/postgresql/data
+    networks: [dados]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "luminous", "-d", "luminous_piloto"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    restart: "no"
+
+  api:
+    build:
+      context: "${LUMINOUS_BACKEND_ROOT:?Execute Preparar-Piloto.ps1}"
+      dockerfile: BackendApi/Dockerfile
+    entrypoint: ["/bin/sh", "-c", "tr -d '\\r' < /opt/luminous/iniciar-api.sh > /tmp/luminous-iniciar.sh && exec /bin/sh /tmp/luminous-iniciar.sh"]
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ASPNETCORE_HTTPS_PORTS: "8443"
+      ASPNETCORE_HTTPS_PORT: "8443"
+      AllowedHosts: "api;localhost;127.0.0.1;${LUMINOUS_API_HOST}"
+      Kestrel__Certificates__Default__Path: /etc/luminous/origem.pfx
+      Wallet__KeyDirectory: /var/lib/luminous/keys
+    secrets:
+      - source: banco_conexao
+        target: ConnectionStrings__Wallet
+      - source: tls_senha
+        target: Kestrel__Certificates__Default__Password
+    volumes:
+      - chaves:/var/lib/luminous/keys
+      - ./local/origem.pfx:/etc/luminous/origem.pfx:ro
+      - ./iniciar-api.sh:/opt/luminous/iniciar-api.sh:ro
+    networks: [dados, aplicacao]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://localhost:8080/health/ready"]
+      interval: 5s
+      timeout: 4s
+      retries: 18
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+
+  painel:
+    build:
+      context: "${LUMINOUS_WEB_ROOT:?Execute Preparar-Piloto.ps1}/src/main"
+      dockerfile: "${LUMINOUS_DEPLOY_ROOT}/Painel.Dockerfile"
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      LUMINOUS_API_URL: https://api:8443
+      LUMINOUS_API_CA: /etc/luminous/origem.pem
+      LUMINOUS_HOST: 0.0.0.0
+      LUMINOUS_PORT: "8443"
+      LUMINOUS_WEB_KEYSTORE: /etc/luminous/origem.pfx
+    secrets: [tls_senha]
+    volumes:
+      - ./local/origem.pfx:/etc/luminous/origem.pfx:ro
+      - ./local/origem.pem:/etc/luminous/origem.pem:ro
+    networks: [aplicacao]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+
+  proxy:
+    image: nginx:alpine
+    depends_on:
+      api:
+        condition: service_healthy
+      painel:
+        condition: service_started
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./local/origem.pem:/etc/luminous/origem.pem:ro
+    networks: [aplicacao, entrada]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+
+  cadastro:
+    image: curlimages/curl:8.17.0
+    profiles: [ferramentas]
+    volumes:
+      - ./local/origem.pem:/etc/luminous/origem.pem:ro
+    networks: [aplicacao]
+    restart: "no"
+
+networks:
+  dados:
+    internal: true
+  aplicacao:
+    internal: true
+  entrada: {}
+
+secrets:
+  banco_senha:
+    file: ./local/banco.senha
+  banco_conexao:
+    file: ./local/banco.conexao
+  tls_senha:
+    file: ./local/origem.senha
+
+volumes:
+  banco: {}
+  chaves: {}

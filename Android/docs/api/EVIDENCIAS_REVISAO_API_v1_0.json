@@ -1,0 +1,210 @@
+{
+  "escopo": "Evidências selecionadas da revisão documental do contrato inicial do Luminous Wallet em 05/11/2026.",
+  "verificacoes": [
+    {
+      "nome": "Catálogo: consultarControleEscrita",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Catálogo: solicitarTransferenciaEscrita",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Catálogo: listarContas",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Catálogo: registrarLancamento",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Catálogo: pagarFatura",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Catálogo: criarParcelamento",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Catálogo: gerarPrevistos",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Catálogo: criarMeta",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Aritmética de referência: Despesa efetivada",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Aritmética de referência: Transferência",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Aritmética de referência: Pagamento de fatura",
+      "aprovada": true,
+      "detalhe": null
+    },
+    {
+      "nome": "Aritmética de referência: Parcelamento",
+      "aprovada": true,
+      "detalhe": null
+    }
+  ],
+  "sondagens": [
+    {
+      "nome": "Meta sem estado de arquivo",
+      "schema": "Meta",
+      "dados": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "nome": "Reserva fictícia",
+        "valorAlvoCentavos": "10000",
+        "prazo": null,
+        "aportadoCentavos": "0",
+        "versao": "0"
+      },
+      "aceitoPeloSchema": true,
+      "erros": [],
+      "interpretacao": "Controle: DTO válido, sem arquivada."
+    },
+    {
+      "nome": "Meta arquivada não representável",
+      "schema": "Meta",
+      "dados": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "nome": "Reserva fictícia",
+        "valorAlvoCentavos": "10000",
+        "prazo": null,
+        "aportadoCentavos": "0",
+        "versao": "0",
+        "arquivada": true
+      },
+      "aceitoPeloSchema": false,
+      "erros": [
+        {
+          "caminho": "/",
+          "regra": "additionalProperties",
+          "mensagem": "Additional properties are not allowed ('arquivada' was unexpected)"
+        }
+      ],
+      "interpretacao": "A01: estado existente no Android e na escrita é recusado no DTO de saída/migração."
+    },
+    {
+      "nome": "Int64 máximo",
+      "schema": "Centavos",
+      "dados": "9223372036854775807",
+      "aceitoPeloSchema": true,
+      "erros": [],
+      "interpretacao": "Limite Int64 exato é responsabilidade explícita do domínio; aceitar a string no schema não é aprovação financeira."
+    },
+    {
+      "nome": "Int64 excedido em um",
+      "schema": "Centavos",
+      "dados": "9223372036854775808",
+      "aceitoPeloSchema": true,
+      "erros": [],
+      "interpretacao": "Limite Int64 exato é responsabilidade explícita do domínio; aceitar a string no schema não é aprovação financeira."
+    },
+    {
+      "nome": "Número JSON",
+      "schema": "Centavos",
+      "dados": 100,
+      "aceitoPeloSchema": false,
+      "erros": [
+        {
+          "caminho": "/",
+          "regra": "type",
+          "mensagem": "100 is not of type 'string'"
+        }
+      ],
+      "interpretacao": "Limite Int64 exato é responsabilidade explícita do domínio; aceitar a string no schema não é aprovação financeira."
+    },
+    {
+      "nome": "Zero negativo",
+      "schema": "Centavos",
+      "dados": "-0",
+      "aceitoPeloSchema": false,
+      "erros": [
+        {
+          "caminho": "/",
+          "regra": "pattern",
+          "mensagem": "'-0' does not match '^(0|-?[1-9][0-9]{0,18})$'"
+        }
+      ],
+      "interpretacao": "Limite Int64 exato é responsabilidade explícita do domínio; aceitar a string no schema não é aprovação financeira."
+    },
+    {
+      "nome": "Lançamento sem conta nem cartão",
+      "schema": "RegistrarLancamento",
+      "dados": {
+        "id": "00000000-0000-4000-8000-000000000010",
+        "revisaoFinanceiraEsperada": "12",
+        "geracaoEscrita": "3",
+        "tipo": "DESPESA",
+        "valorCentavos": "45050",
+        "data": "2026-11-05",
+        "situacao": "EFETIVADO",
+        "contaId": null,
+        "cartaoId": null,
+        "categoriaId": "00000000-0000-4000-8000-000000000012",
+        "descricao": "Exemplo fictício"
+      },
+      "aceitoPeloSchema": true,
+      "erros": [],
+      "interpretacao": "O schema permite, mas a descrição exige origem única. O handler deve recusar com 422."
+    }
+  ],
+  "observacoesEstruturais": {
+    "A01_metaArquivadaNaEntrada": true,
+    "A01_metaArquivadaNaSaida": false,
+    "A02_camposCriarParcelamento": [
+      "id",
+      "revisaoFinanceiraEsperada",
+      "geracaoEscrita",
+      "valorTotalCentavos",
+      "quantidade",
+      "dataPrimeiraParcela",
+      "contaId",
+      "cartaoId",
+      "categoriaId",
+      "descricao"
+    ],
+    "A02_camposRecibo": [
+      "chaveIdempotencia",
+      "numeroLocal",
+      "operacao",
+      "entidadeId",
+      "versao",
+      "revisaoFinanceira",
+      "repeticao"
+    ],
+    "A03_camposGerarPrevistos": [
+      "id",
+      "revisaoFinanceiraEsperada",
+      "geracaoEscrita",
+      "ateData"
+    ],
+    "A05_rotasTransferencia": [
+      "/areas/{areaId}/transferencias-escrita",
+      "/areas/{areaId}/transferencias-escrita/{id}/confirmacao"
+    ],
+    "A05_camposControleEscrita": [
+      "areaId",
+      "geracaoEscrita",
+      "responsavelDispositivoId",
+      "situacao",
+      "ultimaConfirmacaoEm"
+    ]
+  }
+}

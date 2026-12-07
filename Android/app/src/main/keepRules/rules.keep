@@ -1,0 +1,19 @@
+# Allow R8 access modification so merged classes across packages have accessible superclasses
+-allowaccessmodification
+
+# Keep WorkManager worker implementations
+-keep class * extends androidx.work.ListenableWorker {
+    public <init>(android.content.Context, androidx.work.WorkerParameters);
+}
+
+# Keep Room database & DAO implementations
+-keep class * extends androidx.room.RoomDatabase
+-dontwarn androidx.room.paging.**
+
+# Keep backup & entity classes for Gson serialization
+-keepattributes Signature, *Annotation*, EnclosingMethod, InnerClasses
+-keepclassmembers class * {
+    @**SerializedName <fields>;
+}
+-keep class br.com.luminous.wallet.dados.backup.** { *; }
+-keep class br.com.luminous.wallet.dados.entidade.** { *; }
