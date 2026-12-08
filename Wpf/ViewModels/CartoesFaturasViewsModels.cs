@@ -18,7 +18,7 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
     private Conta? _contaPagamento;
     private string _nome = "", _limite = "", _diaFechamento = "5", _diaVencimento = "15";
     private string _descricaoCompra = "", _valorCompra = "", _parcelas = "1", _valorPagamento = "", _descricaoEncargo = "", _valorEncargo = "";
-    private string _motivoCancelamento = "", _valorEstorno = "", _motivoEstorno = "";
+    private string _motivoCancelamento = "", _valorEstorno = "", _motivoEstorno = "", _novoValorParcela = "", _aPartirDaParcela = "";
     private DateTime? _dataCompra = DateTime.Today;
 
     public List<Cartao> Cartoes { get => _cartoes; set { Definir(ref _cartoes, value); AvisarResumo(); } }
@@ -32,6 +32,8 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
         {
             if (!Definir(ref _item, value)) return;
             ValorEstorno = value is null || value.EmAbertoCentavos <= 0 ? "" : SemMoeda(value.EmAbertoCentavos);
+            NovoValorParcela = value is null ? "" : SemMoeda(Dinheiro.Centavos(value.PrincipalCentavos));
+            APartirDaParcela = value is null ? "" : (value.Numero + (Fatura?.Situacao == "ABERTA" ? 0 : 1)).ToString();
         }
     }
 
@@ -73,6 +75,8 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
     public string MotivoCancelamento { get => _motivoCancelamento; set => Definir(ref _motivoCancelamento, value); }
     public string ValorEstorno { get => _valorEstorno; set => Definir(ref _valorEstorno, value); }
     public string MotivoEstorno { get => _motivoEstorno; set => Definir(ref _motivoEstorno, value); }
+    public string NovoValorParcela { get => _novoValorParcela; set => Definir(ref _novoValorParcela, value); }
+    public string APartirDaParcela { get => _aPartirDaParcela; set => Definir(ref _aPartirDaParcela, value); }
 
     public AsyncRelayCommand CriarCartaoCommand { get; }
     public AsyncRelayCommand ArquivarCartaoCommand { get; }
@@ -82,6 +86,7 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
     public AsyncRelayCommand FecharCommand { get; }
     public AsyncRelayCommand CancelarRestanteCommand { get; }
     public AsyncRelayCommand EstornarCommand { get; }
+    public AsyncRelayCommand EditarParcelasCommand { get; }
 
     public CartoesFaturasViewModel()
     {
@@ -90,9 +95,11 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
         CompraCommand = new AsyncRelayCommand(CompraAsync, () => Cartao is not null);
         PagarCommand = new AsyncRelayCommand(PagarAsync, () => Fatura is not null && ContaPagamento is not null);
         EncargoCommand = new AsyncRelayCommand(EncargoAsync, () => Fatura is not null);
-        FecharCommand = new AsyncRelayCommand(FecharAsync, () => Fatura?.Situacao == "ABERTA");
+        FecharCommand = new AsyncRelayCommand(FecharAsync,
+            () => Fatura is { Situacao: "ABERTA" } f && f.Fechamento <= DateOnly.FromDateTime(DateTime.Today));
         CancelarRestanteCommand = new AsyncRelayCommand(CancelarRestanteAsync, () => Item is not null);
         EstornarCommand = new AsyncRelayCommand(EstornarAsync, () => Fatura is not null && Item is { EmAbertoCentavos: > 0 });
+        EditarParcelasCommand = new AsyncRelayCommand(EditarParcelasAsync, () => Cartao is not null && Item is not null);
     }
 
     private void AvisarResumo()
@@ -106,7 +113,10 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
         Contas = (await Sessao.Api.ListarAsync<Conta>("me/contas")).Where(c => !c.Arquivada).ToList();
         ContaPagamento ??= Contas.FirstOrDefault();
         Cartoes = (await Sessao.Api.ListarAsync<Cartao>("me/cartoes")).Where(c => !c.Arquivado).ToList();
-        Cartao = Cartoes.FirstOrDefault(c => c.Id == selecionado) ?? Cartoes.FirstOrDefault();
+        // Atribui direto (sem o setter) para esperar as faturas recarregarem, mesmo quando o cartão não mudou.
+        _cartao = Cartoes.FirstOrDefault(c => c.Id == selecionado) ?? Cartoes.FirstOrDefault();
+        Avisar(nameof(Cartao));
+        await CarregarFaturasAsync();
     }
 
     private async Task CarregarFaturasAsync()
@@ -222,5 +232,17 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
             MotivoEstorno = "";
             await Ui.Executar(CarregarAsync);
         }
+    }
+
+    // RF-13: muda o valor das parcelas futuras de uma compra (só as que estão em faturas abertas e sem pagamento).
+    private async Task EditarParcelasAsync()
+    {
+        if (Cartao is not { } c || Item is not { } item || Ui.CentavosDe(NovoValorParcela, "Novo valor da parcela") is not { } valor) return;
+        if (!int.TryParse(APartirDaParcela, out var aPartir) || aPartir < 1) { Ui.Mensagem("Informe a partir de qual parcela mudar."); return; }
+        if (!Ui.Confirmar($"Mudar \"{item.Descricao}\" para {Dinheiro.Formatar(valor)} por parcela, da parcela {aPartir} em diante?")) return;
+        if (await Ui.Executar(() => Sessao.Api.PatchAsync<System.Text.Json.JsonElement?>(
+                $"me/cartoes/{c.Id}/compras/{item.CompraId}/parcelas/futuras",
+                new { aPartirDaParcela = aPartir, valorPorParcelaCentavos = valor }), null, "Parcelas futuras atualizadas."))
+            await Ui.Executar(CarregarAsync);
     }
 }

@@ -59,7 +59,7 @@ O menu do app segue a mesma divisão: **BASE** (base comum), **CASA** (Trabalho 
 
 | Requisito | Tela | Arquivos |
 | --- | --- | --- |
-| RF-11, RF-12, RF-13 Cartões, faturas, pagamentos, encargos e parcelas | Cartões e faturas | `CartoesFaturasViewsModels`, `CartoesFaturas` |
+| RF-11, RF-12, RF-13 Cartões, faturas, pagamentos, encargos, estornos e parcelas futuras | Cartões e faturas | `CartoesFaturasViewsModels`, `CartoesFaturas` |
 | RF-14 Compromissos, quitação parcial e cancelamento com motivo | Compromissos da Casa | `CompromissosViewModel` |
 | RF-15, RF-18 Recorrências e projeção 30/60/90 com saldo seguro | Planejamento | `PlanejamentoViewModels`, `Planejamento` |
 | RF-16, RF-17 Metas, aportes e orçamento por categoria | Metas e orçamentos | `MetasViewModel`, `MetasView` |
@@ -70,4 +70,3 @@ O menu do app segue a mesma divisão: **BASE** (base comum), **CASA** (Trabalho 
 
 - RF-03: perfis locais com senha e digital (hoje o acesso é pelo login da API).
 - RF-23: fila offline e resolução de conflitos.
-- RF-12/RF-13: estorno de item de fatura e edição das parcelas futuras (a API já tem as rotas).

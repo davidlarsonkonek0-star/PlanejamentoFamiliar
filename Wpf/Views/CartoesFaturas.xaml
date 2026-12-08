@@ -125,6 +125,15 @@
                 </Grid>
                 <Grid Margin="0,10,0,0">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel><Label Content="Novo valor por parcela (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=NovoValor}"/><TextBox x:Name="NovoValor" Text="{Binding NovoValorParcela, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <StackPanel Grid.Column="2"><Label Content="A partir da parcela" Style="{StaticResource Rotulo}" Target="{Binding ElementName=APartir}"/><TextBox x:Name="APartir" Text="{Binding APartirDaParcela, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <Button Grid.Column="4" Content="Mudar parcelas futuras" Style="{StaticResource BotaoSuave}" VerticalAlignment="Bottom" Command="{Binding EditarParcelasCommand}"/>
+                </Grid>
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel><Label Content="Motivo para cancelar o restante do item selecionado" Style="{StaticResource Rotulo}" Target="{Binding ElementName=Motivo}"/><TextBox x:Name="Motivo" Text="{Binding MotivoCancelamento, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
