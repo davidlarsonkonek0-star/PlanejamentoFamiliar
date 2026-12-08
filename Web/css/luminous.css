@@ -1,0 +1,122 @@
+/* Cores do app WPF (Themes/Claro.xaml e Themes/Escuro.xaml) aplicadas sobre o Bootstrap. */
+:root, [data-bs-theme="light"] {
+  --lw-canvas: #F3F5F8;
+  --lw-surface: #FFFFFF;
+  --lw-surface-alt: #F7F8FA;
+  --lw-line: #DFE4EA;
+  --lw-ink: #17243A;
+  --lw-muted: #536276;
+  --lw-primary: #15243D;
+  --lw-primary-text: #FFFFFF;
+  --lw-accent: #0A766B;
+  --lw-soft-accent: #DFF8F3;
+  --lw-danger: #A52E38;
+  --lw-danger-surface: #FCE9EA;
+}
+[data-bs-theme="dark"] {
+  --lw-canvas: #182335;
+  --lw-surface: #202D42;
+  --lw-surface-alt: #28374E;
+  --lw-line: #3A4C66;
+  --lw-ink: #EDF2F7;
+  --lw-muted: #BAC6D6;
+  --lw-primary: #5EEAD4;
+  --lw-primary-text: #10211F;
+  --lw-accent: #65D7C4;
+  --lw-soft-accent: #1F4A46;
+  --lw-danger: #F08B91;
+  --lw-danger-surface: #4A2A33;
+}
+:root {
+  --lw-sidebar: #111C2F;
+  --lw-sidebar-active: #1E324C;
+  --lw-sidebar-raised: #19283E;
+  --lw-sidebar-text: #EDF2F7;
+  --lw-sidebar-muted: #AAB9CE;
+  --lw-mint: #5EEAD4;
+
+  --bs-body-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --bs-body-bg: var(--lw-canvas);
+  --bs-body-color: var(--lw-ink);
+  --bs-secondary-color: var(--lw-muted);
+  --bs-border-color: var(--lw-line);
+  --bs-border-radius: .5rem;
+  --bs-link-color: var(--lw-accent);
+  --bs-link-hover-color: var(--lw-accent);
+}
+
+body { background: var(--lw-canvas); color: var(--lw-ink); }
+
+/* Barra lateral (igual ao menu do WPF) */
+.lw-sidebar {
+  width: 240px; min-height: 100vh; background: var(--lw-sidebar); color: var(--lw-sidebar-text);
+  padding: 20px 16px; position: sticky; top: 0; display: flex; flex-direction: column;
+}
+.lw-sidebar .marca small { color: var(--lw-sidebar-muted); font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+.lw-sidebar .grupo { color: var(--lw-sidebar-muted); font-size: 10.5px; font-weight: 600; margin: 12px 4px 4px; text-transform: uppercase; }
+.lw-sidebar .nav-link { color: var(--lw-sidebar-text); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.lw-sidebar .nav-link:hover { background: var(--lw-sidebar-raised); }
+.lw-sidebar .nav-link.active { background: var(--lw-sidebar-active); box-shadow: inset 3px 0 0 var(--lw-mint); }
+.lw-sidebar .form-select, .lw-sidebar .btn-lateral {
+  background-color: var(--lw-sidebar-raised); color: var(--lw-sidebar-text); border-color: #2C4060;
+}
+.lw-sidebar .btn-lateral:hover { background: var(--lw-sidebar-active); color: var(--lw-sidebar-text); }
+.lw-sidebar .usuario { color: var(--lw-sidebar-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.lw-main { padding: 26px 32px; min-width: 0; }
+.lw-titulo { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+.lw-legenda { color: var(--lw-muted); font-size: 13px; }
+
+/* Cartão (estilo "Cartao" do WPF) */
+.lw-card {
+  background: var(--lw-surface); border: 1px solid var(--lw-line); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.lw-card h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.lw-kpi .rotulo { color: var(--lw-muted); font-size: 13px; }
+.lw-kpi .valor { font-size: 24px; font-weight: 700; margin-top: 6px; }
+
+.form-control, .form-select {
+  background-color: var(--lw-surface-alt); border-color: var(--lw-line); color: var(--lw-ink); min-height: 36px;
+}
+.form-control:focus, .form-select:focus { border-color: var(--lw-accent); box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--lw-accent) 25%, transparent); }
+.form-label { font-weight: 600; font-size: 12px; margin-bottom: 5px; }
+
+.btn-primary { --bs-btn-bg: var(--lw-primary); --bs-btn-border-color: var(--lw-primary); --bs-btn-color: var(--lw-primary-text);
+  --bs-btn-hover-bg: var(--lw-accent); --bs-btn-hover-border-color: var(--lw-accent); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--lw-accent); --bs-btn-disabled-bg: var(--lw-primary); font-weight: 600; }
+.btn-outline-primary { --bs-btn-color: var(--lw-accent); --bs-btn-border-color: var(--lw-accent);
+  --bs-btn-hover-bg: var(--lw-accent); --bs-btn-hover-border-color: var(--lw-accent); --bs-btn-hover-color: #fff; }
+
+.table { --bs-table-bg: transparent; --bs-table-color: var(--lw-ink); --bs-table-hover-bg: var(--lw-soft-accent); --bs-table-hover-color: var(--lw-ink); }
+.table thead th { color: var(--lw-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; border-bottom-color: var(--lw-line); }
+.table tr.selecionada td { background: var(--lw-soft-accent); }
+
+.lw-pos { color: var(--lw-accent); font-weight: 600; }
+.lw-neg { color: var(--lw-danger); font-weight: 600; }
+.badge.lw-badge { background: var(--lw-soft-accent); color: var(--lw-accent); font-weight: 600; }
+.badge.lw-badge-alerta { background: var(--lw-danger-surface); color: var(--lw-danger); font-weight: 600; }
+.progress { background: var(--lw-surface-alt); }
+.progress-bar { background: var(--lw-accent); }
+
+.nav-tabs { border-bottom-color: var(--lw-line); }
+.nav-tabs .nav-link { color: var(--lw-muted); }
+.nav-tabs .nav-link.active { color: var(--lw-ink); background: var(--lw-surface); border-color: var(--lw-line) var(--lw-line) var(--lw-surface); font-weight: 600; }
+
+.lw-vazio { color: var(--lw-muted); font-size: 13px; padding: 12px 0; }
+
+/* Aviso rápido (toast do WPF) */
+.lw-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1080; background: var(--lw-primary); color: var(--lw-primary-text);
+  border-radius: 8px; padding: 10px 16px; font-weight: 600; max-width: 420px; display: none; }
+.lw-toast.erro { background: var(--lw-danger); color: #fff; }
+.lw-toast.visivel { display: block; }
+
+/* Login */
+.lw-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lw-login .lw-card { width: 100%; max-width: 400px; padding: 26px 30px; }
+
+@media (max-width: 860px) {
+  .lw-shell { flex-direction: column; }
+  .lw-sidebar { width: 100%; min-height: auto; position: static; }
+  .lw-main { padding: 18px; }
+}

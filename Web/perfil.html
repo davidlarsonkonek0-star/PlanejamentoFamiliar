@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu perfil · Luminous Wallet</title>
+  <link rel="icon" href="img/luminous.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/luminous.css" rel="stylesheet">
+  <script src="js/comum.js"></script>
+</head>
+<body>
+  <div class="d-flex lw-shell">
+    <aside id="sidebar" class="lw-sidebar"></aside>
+    <main id="conteudo" class="lw-main flex-grow-1" style="max-width: 980px">
+      <!-- Mesmo layout de Wpf/Views/MeuPerfi.xaml -->
+      <h1 class="lw-titulo">Meu perfil</h1>
+      <p class="lw-legenda mb-4">Visualize e gerencie suas informações pessoais e de acesso.</p>
+
+      <!-- Cartão do perfil -->
+      <section class="lw-card p-4 d-flex align-items-center gap-4">
+        <div id="avatar" class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 overflow-hidden"
+             style="width: 85px; height: 85px; background: var(--lw-soft-accent); color: var(--lw-ink); font-size: 36px; font-weight: 700">U</div>
+        <div class="flex-grow-1">
+          <div id="cartao-nome" class="fw-bold" style="font-size: 21px"></div>
+          <div id="cartao-email" class="lw-legenda mt-1"></div>
+          <div id="cartao-papel" class="small mt-2" style="color: var(--lw-accent)"></div>
+        </div>
+        <div class="text-end">
+          <label class="btn btn-outline-primary" for="arquivo-foto">Alterar foto</label>
+          <input id="arquivo-foto" type="file" accept="image/png,image/jpeg" class="d-none">
+          <div><button id="remover-foto" class="btn btn-sm btn-link text-danger d-none" type="button">Remover foto</button></div>
+        </div>
+      </section>
+
+      <!-- Informações pessoais -->
+      <section class="lw-card p-4">
+        <h2 class="fs-5 mb-3">Informações pessoais</h2>
+        <form id="form-perfil">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6"><label class="lw-legenda mb-1" for="nome">Nome completo</label><input id="nome" name="nome" class="form-control" autocomplete="name"></div>
+            <div class="col-md-6"><label class="lw-legenda mb-1" for="email">E-mail</label><input id="email" class="form-control" readonly></div>
+          </div>
+          <div class="mb-3"><label class="lw-legenda mb-1" for="apelido">Apelido (como a família te vê)</label><input id="apelido" name="apelido" class="form-control"></div>
+          <div class="text-end"><button class="btn btn-primary" type="submit">Salvar alterações</button></div>
+        </form>
+      </section>
+
+      <!-- Informações da conta -->
+      <section class="lw-card p-4">
+        <h2 class="fs-5 mb-3">Informações da conta</h2>
+        <div class="row g-3">
+          <div class="col-md-6"><div class="lw-legenda">Identificador do usuário</div><div id="info-id" class="fw-semibold mt-1 text-break"></div></div>
+          <div class="col-md-6"><div class="lw-legenda">Primeiro acesso</div><div id="info-desde" class="fw-semibold mt-1"></div></div>
+        </div>
+        <hr style="border-color: var(--lw-line)">
+        <div class="lw-legenda">Status da conta</div>
+        <div class="fw-semibold mt-1" style="color: var(--lw-accent)">Ativa</div>
+      </section>
+
+      <!-- Segurança -->
+      <section class="lw-card p-4">
+        <h2 class="fs-5 mb-1">Segurança</h2>
+        <p class="lw-legenda">Aparelhos com acesso à sua conta. Desconecte o que você não usa mais: ele vai precisar da senha para entrar de novo.</p>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Aparelho</th><th>Desde</th><th>Situação</th><th></th></tr></thead>
+            <tbody id="lista-dispositivos"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/perfil.js"></script>
+</body>
+</html>
