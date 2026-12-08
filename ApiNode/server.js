@@ -51,6 +51,11 @@ const pastaWeb = process.env.LUMINOUS_WEB_ROOT || path.join(__dirname, '..', '2 
 app.get('/homologacao/familias', (req, res) => res.redirect('/familias.html'));
 app.use(express.static(pastaWeb));
 
+// Dashboard web (pasta Web): http://localhost:8080/painel/
+const pastaPainel = process.env.LUMINOUS_PAINEL_ROOT || path.join(__dirname, '..', 'Web');
+app.get('/painel', (req, res) => res.redirect('/painel/'));
+app.use('/painel', express.static(pastaPainel));
+
 // Rota não encontrada e tratamento de erros
 app.use((req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
 app.use((erro, req, res, next) => {

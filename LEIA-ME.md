@@ -12,10 +12,11 @@ Aplicativo para organizar o dinheiro da pessoa e da família: contas, lançament
 | `Docker` | Sobe o banco e as duas APIs juntos. |
 | `Android` | App Android (Kotlin) Luminous Wallet. Fala com a ApiNode usando JWT. |
 | `Wpf` | App de Windows (WPF, .NET 10, MVVM) Luminous Wallet. Fala com a ApiNode usando JWT. |
+| `Web` | Dashboard web (HTML, CSS e Bootstrap) Luminous Wallet. Fala com a ApiNode usando JWT. |
 
 ## Como funciona
 
-App  →  ApiNode (porta 8080)  →  ApiDotNet  →  Banco (PostgreSQL)
+App ou navegador  →  ApiNode (porta 8080)  →  ApiDotNet  →  Banco (PostgreSQL)
 
 ## Como rodar
 
@@ -48,3 +49,7 @@ dotnet run --project Wpf.csproj
 ```
 
 O menu separa a base comum, a Casa (Trabalho A) e o Planejamento (Trabalho B). Em `Wpf/LEIA-ME.md` há a tabela de cada requisito com a tela e os arquivos.
+
+## Dashboard web
+
+Com o Docker ligado, abra http://localhost:8080/painel/ no navegador. As telas ficam na pasta `Web/` (HTML, CSS e Bootstrap) e usam a mesma API dos apps. Mais detalhes em `Web/LEIA-ME.md`.

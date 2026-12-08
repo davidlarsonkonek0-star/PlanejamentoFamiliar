@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carteira · Luminous Wallet</title>
+  <link rel="icon" href="img/luminous.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/luminous.css" rel="stylesheet">
+  <script src="js/comum.js"></script>
+</head>
+<body>
+  <div class="d-flex lw-shell">
+    <aside id="sidebar" class="lw-sidebar"></aside>
+    <main id="conteudo" class="lw-main flex-grow-1">
+      <h1 class="lw-titulo">Carteira</h1>
+      <p id="subtitulo" class="lw-legenda mb-3">Contas, lançamentos, transferências e categorias.</p>
+
+      <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#aba-contas" type="button" role="tab">Contas</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#aba-lancamentos" type="button" role="tab">Lançamentos</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#aba-transferencias" type="button" role="tab">Transferências</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#aba-categorias" type="button" role="tab">Categorias</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- ===== Contas ===== -->
+        <div class="tab-pane fade show active" id="aba-contas" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <section class="lw-card">
+                <h2>Contas</h2>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="ver-arquivadas">
+                  <label class="form-check-label small" for="ver-arquivadas">Mostrar arquivadas</label>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Nome</th><th>Tipo</th><th class="text-end">Saldo</th><th></th></tr></thead>
+                    <tbody id="lista-contas"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <div class="col-lg-4">
+              <section class="lw-card">
+                <h2>Nova conta</h2>
+                <form id="form-conta">
+                  <div class="mb-2"><label class="form-label" for="conta-nome">Nome</label><input id="conta-nome" name="nome" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label" for="conta-tipo">Tipo</label>
+                    <select id="conta-tipo" name="tipo" class="form-select">
+                      <option value="CORRENTE">Corrente</option><option value="POUPANCA">Poupança</option><option value="CARTEIRA">Carteira</option>
+                    </select></div>
+                  <div class="mb-3"><label class="form-label" for="conta-saldo">Saldo inicial (R$)</label><input id="conta-saldo" name="saldo" class="form-control" value="0,00" inputmode="decimal"></div>
+                  <button class="btn btn-primary w-100" type="submit">Criar conta</button>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Lançamentos ===== -->
+        <div class="tab-pane fade" id="aba-lancamentos" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <section class="lw-card">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+                  <h2 class="mb-0">Lançamentos</h2>
+                  <input id="busca" type="search" class="form-control form-control-sm w-auto" placeholder="Buscar observação" aria-label="Buscar">
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Data</th><th>Conta</th><th>Categoria</th><th>Situação</th><th class="text-end">Valor</th><th></th></tr></thead>
+                    <tbody id="lista-lancamentos"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <div class="col-lg-4">
+              <section class="lw-card">
+                <h2>Novo lançamento</h2>
+                <form id="form-lancamento">
+                  <div class="btn-group w-100 mb-2" role="group" aria-label="Tipo">
+                    <input type="radio" class="btn-check" name="natureza" id="nat-despesa" value="DESPESA" checked>
+                    <label class="btn btn-outline-primary" for="nat-despesa">Despesa</label>
+                    <input type="radio" class="btn-check" name="natureza" id="nat-receita" value="RECEITA">
+                    <label class="btn btn-outline-primary" for="nat-receita">Receita</label>
+                  </div>
+                  <div class="mb-2"><label class="form-label" for="lanc-conta">Conta</label><select id="lanc-conta" name="contaId" class="form-select" required></select></div>
+                  <div class="mb-2"><label class="form-label" for="lanc-valor">Valor (R$)</label><input id="lanc-valor" name="valor" class="form-control" inputmode="decimal" required></div>
+                  <div class="mb-2"><label class="form-label" for="lanc-data">Data</label><input id="lanc-data" name="data" type="date" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label" for="lanc-categoria">Categoria</label><select id="lanc-categoria" name="categoriaId" class="form-select"></select></div>
+                  <div class="mb-2"><label class="form-label" for="lanc-obs">Observação</label><input id="lanc-obs" name="observacao" class="form-control"></div>
+                  <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="efetivado" id="lanc-efetivado" checked><label class="form-check-label small" for="lanc-efetivado">Já foi pago/recebido</label></div>
+                  <button class="btn btn-primary w-100" type="submit">Registrar</button>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Transferências ===== -->
+        <div class="tab-pane fade" id="aba-transferencias" role="tabpanel">
+          <section class="lw-card" style="max-width: 560px">
+            <h2>Transferir entre contas</h2>
+            <form id="form-transferencia">
+              <div class="row g-2">
+                <div class="col-sm-6"><label class="form-label" for="tr-origem">De</label><select id="tr-origem" name="origemId" class="form-select" required></select></div>
+                <div class="col-sm-6"><label class="form-label" for="tr-destino">Para</label><select id="tr-destino" name="destinoId" class="form-select" required></select></div>
+                <div class="col-sm-4"><label class="form-label" for="tr-valor">Valor (R$)</label><input id="tr-valor" name="valor" class="form-control" inputmode="decimal" required></div>
+                <div class="col-sm-4"><label class="form-label" for="tr-taxa">Taxa (R$)</label><input id="tr-taxa" name="taxa" class="form-control" inputmode="decimal" value="0,00"></div>
+                <div class="col-sm-4"><label class="form-label" for="tr-data">Data</label><input id="tr-data" name="data" type="date" class="form-control" required></div>
+              </div>
+              <button class="btn btn-outline-primary mt-3" type="submit">Ver prévia</button>
+            </form>
+            <div id="previa" class="alert mt-3 mb-0 d-none" style="background: var(--lw-soft-accent); border: 0">
+              <p id="previa-texto" class="mb-2"></p>
+              <button id="confirmar-transferencia" class="btn btn-primary btn-sm" type="button">Confirmar transferência</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== Categorias ===== -->
+        <div class="tab-pane fade" id="aba-categorias" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <section class="lw-card">
+                <h2>Categorias</h2>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Nome</th><th>Natureza</th><th>Situação</th><th></th></tr></thead>
+                    <tbody id="lista-categorias"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <div class="col-lg-4">
+              <section class="lw-card">
+                <h2>Nova categoria</h2>
+                <form id="form-categoria">
+                  <div class="mb-2"><label class="form-label" for="cat-nome">Nome</label><input id="cat-nome" name="nome" class="form-control" required></div>
+                  <div class="mb-3"><label class="form-label" for="cat-natureza">Natureza</label>
+                    <select id="cat-natureza" name="natureza" class="form-select"><option value="DESPESA">Despesa</option><option value="RECEITA">Receita</option></select></div>
+                  <button class="btn btn-primary w-100" type="submit">Criar categoria</button>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/carteira.js"></script>
+</body>
+</html>

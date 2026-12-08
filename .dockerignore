@@ -4,6 +4,8 @@
 !ApiDotNet/**
 !ApiNode/
 !ApiNode/**
+!Web/
+!Web/**
 !Banco/
 !Banco/01_schema.sql
 !Banco/03_adequacao_diagramas.sql

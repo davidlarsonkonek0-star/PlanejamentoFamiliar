@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convites e solicitações · Luminous Wallet</title>
+  <link rel="icon" href="img/luminous.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/luminous.css" rel="stylesheet">
+  <script src="js/comum.js"></script>
+</head>
+<body>
+  <div class="d-flex lw-shell">
+    <aside id="sidebar" class="lw-sidebar"></aside>
+    <main id="conteudo" class="lw-main flex-grow-1">
+      <h1 class="lw-titulo">Convites e solicitações</h1>
+      <p class="lw-legenda mb-4">Gerencie os convites enviados e as solicitações de entrada na família.</p>
+
+      <!-- Para quem administra a família escolhida -->
+      <div id="area-admin" class="row g-3 d-none">
+        <div class="col-xl-8">
+          <section class="lw-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h2 class="mb-0">Solicitações recebidas</h2>
+              <button id="atualizar" class="btn btn-sm btn-outline-primary" type="button"><i class="bi bi-arrow-clockwise"></i> Atualizar</button>
+            </div>
+            <p class="lw-legenda">Analise os pedidos de entrada na família <strong id="nome-familia"></strong>.</p>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>E-mail</th><th>Pedido em</th><th>Situação</th><th></th></tr></thead>
+                <tbody id="lista-recebidas"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <div class="col-xl-4">
+          <section class="lw-card">
+            <h2>+ Novo convite</h2>
+            <form id="form-convite">
+              <div class="mb-2"><label class="form-label" for="conv-email">E-mail</label><input id="conv-email" name="email" type="email" class="form-control" required></div>
+              <div class="mb-3"><label class="form-label" for="conv-papel">Papel</label>
+                <select id="conv-papel" name="papel" class="form-select"><option value="INTEGRANTE">Membro</option><option value="ADMINISTRADOR">Administrador</option></select></div>
+              <button class="btn btn-primary w-100" type="submit">Convidar</button>
+            </form>
+            <div id="convite-criado" class="alert mt-3 mb-0 small d-none" style="background: var(--lw-soft-accent); border: 0"></div>
+          </section>
+          <section class="lw-card">
+            <h2>Código de entrada</h2>
+            <p class="lw-legenda">Gere um código e passe para quem vai entrar. A pessoa pede a entrada com ele e você aprova aqui.</p>
+            <button id="gerar-codigo" class="btn btn-outline-primary w-100" type="button">Gerar código</button>
+            <div id="codigo-gerado" class="alert mt-3 mb-0 small d-none" style="background: var(--lw-soft-accent); border: 0"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Para quem quer entrar em uma família -->
+      <h2 class="fs-5 fw-bold mt-2 mb-3">Entrar em uma família</h2>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <section class="lw-card h-100">
+            <h2>Buscar família</h2>
+            <form id="form-busca" class="d-flex gap-2 mb-2">
+              <label class="visually-hidden" for="busca">Apelido da família</label>
+              <input id="busca" name="busca" class="form-control" placeholder="Apelido da família" required>
+              <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+            <ul id="resultado-busca" class="list-group list-group-flush"></ul>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="lw-card">
+            <h2>Tenho um código</h2>
+            <form id="form-codigo">
+              <div class="mb-2"><label class="form-label" for="cod-familia">Identificador da família</label><input id="cod-familia" name="familiaId" class="form-control" required></div>
+              <div class="mb-3"><label class="form-label" for="cod-codigo">Código de entrada</label><input id="cod-codigo" name="codigo" class="form-control" required></div>
+              <button class="btn btn-primary w-100" type="submit">Pedir entrada</button>
+            </form>
+          </section>
+          <section class="lw-card">
+            <h2>Recebi um convite</h2>
+            <form id="form-aceite">
+              <div class="mb-2"><label class="form-label" for="ac-familia">Identificador da família</label><input id="ac-familia" name="familiaId" class="form-control" required></div>
+              <div class="mb-2"><label class="form-label" for="ac-convite">Identificador do convite</label><input id="ac-convite" name="conviteId" class="form-control" required></div>
+              <div class="mb-3"><label class="form-label" for="ac-codigo">Código do convite</label><input id="ac-codigo" name="codigo" class="form-control" required></div>
+              <button class="btn btn-primary w-100" type="submit">Aceitar convite</button>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <section class="lw-card">
+        <h2>Meus pedidos de entrada</h2>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Família</th><th>Pedido em</th><th>Situação</th><th></th></tr></thead>
+            <tbody id="lista-minhas"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/convites.js"></script>
+</body>
+</html>
