@@ -18,14 +18,24 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
     private Conta? _contaPagamento;
     private string _nome = "", _limite = "", _diaFechamento = "5", _diaVencimento = "15";
     private string _descricaoCompra = "", _valorCompra = "", _parcelas = "1", _valorPagamento = "", _descricaoEncargo = "", _valorEncargo = "";
-    private string _motivoCancelamento = "";
+    private string _motivoCancelamento = "", _valorEstorno = "", _motivoEstorno = "";
     private DateTime? _dataCompra = DateTime.Today;
 
     public List<Cartao> Cartoes { get => _cartoes; set { Definir(ref _cartoes, value); AvisarResumo(); } }
     public List<Fatura> Faturas { get => _faturas; set => Definir(ref _faturas, value); }
     public List<Conta> Contas { get => _contas; set => Definir(ref _contas, value); }
     public Conta? ContaPagamento { get => _contaPagamento; set => Definir(ref _contaPagamento, value); }
-    public ItemFatura? Item { get => _item; set => Definir(ref _item, value); }
+    public ItemFatura? Item
+    {
+        get => _item;
+        set
+        {
+            if (!Definir(ref _item, value)) return;
+            ValorEstorno = value is null || value.EmAbertoCentavos <= 0 ? "" : SemMoeda(value.EmAbertoCentavos);
+        }
+    }
+
+    private static string SemMoeda(long centavos) => Dinheiro.Formatar(centavos).Replace("R$", "").Trim();
     public List<ItemFatura> Itens => Fatura?.Itens ?? [];
 
     public Cartao? Cartao
@@ -61,6 +71,8 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
     public string DescricaoEncargo { get => _descricaoEncargo; set => Definir(ref _descricaoEncargo, value); }
     public string ValorEncargo { get => _valorEncargo; set => Definir(ref _valorEncargo, value); }
     public string MotivoCancelamento { get => _motivoCancelamento; set => Definir(ref _motivoCancelamento, value); }
+    public string ValorEstorno { get => _valorEstorno; set => Definir(ref _valorEstorno, value); }
+    public string MotivoEstorno { get => _motivoEstorno; set => Definir(ref _motivoEstorno, value); }
 
     public AsyncRelayCommand CriarCartaoCommand { get; }
     public AsyncRelayCommand ArquivarCartaoCommand { get; }
@@ -69,6 +81,7 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
     public AsyncRelayCommand EncargoCommand { get; }
     public AsyncRelayCommand FecharCommand { get; }
     public AsyncRelayCommand CancelarRestanteCommand { get; }
+    public AsyncRelayCommand EstornarCommand { get; }
 
     public CartoesFaturasViewModel()
     {
@@ -79,6 +92,7 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
         EncargoCommand = new AsyncRelayCommand(EncargoAsync, () => Fatura is not null);
         FecharCommand = new AsyncRelayCommand(FecharAsync, () => Fatura?.Situacao == "ABERTA");
         CancelarRestanteCommand = new AsyncRelayCommand(CancelarRestanteAsync, () => Item is not null);
+        EstornarCommand = new AsyncRelayCommand(EstornarAsync, () => Fatura is not null && Item is { EmAbertoCentavos: > 0 });
     }
 
     private void AvisarResumo()
@@ -185,6 +199,27 @@ public class CartoesFaturasViewModel : ViewModelBase, IPagina
                 new { aPartirDaParcela = item.Numero, motivo = MotivoCancelamento.Trim() }), null, "Parcelas canceladas."))
         {
             MotivoCancelamento = "";
+            await Ui.Executar(CarregarAsync);
+        }
+    }
+
+    // RF-12: estorno (total ou parcial) de um item da fatura; o limite do cartão volta na hora.
+    private async Task EstornarAsync()
+    {
+        if (Fatura is not { } f || Item is not { } item || Ui.CentavosDe(ValorEstorno, "Valor do estorno") is not { } valor
+            || !Ui.Exigir(MotivoEstorno, "Motivo do estorno")) return;
+        if (Dinheiro.Centavos(valor) > item.EmAbertoCentavos)
+        {
+            Ui.Mensagem($"O estorno passa do que está em aberto neste item ({item.EmAberto}).");
+            return;
+        }
+        if (await Ui.Executar(() => Sessao.Api.PostAsync($"me/faturas/{f.Id}/estornos", new
+            {
+                parcelaId = item.Id, motivo = MotivoEstorno.Trim(), valorCentavos = valor,
+                data = Dinheiro.Data(DateTime.Today), expectedRevision = f.Revision
+            }), null, "Estorno registrado."))
+        {
+            MotivoEstorno = "";
             await Ui.Executar(CarregarAsync);
         }
     }
