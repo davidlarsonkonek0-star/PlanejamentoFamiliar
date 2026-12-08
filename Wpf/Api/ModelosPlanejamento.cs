@@ -17,6 +17,8 @@ public sealed record ItemFatura(Guid Id, Guid CompraId, string Descricao, int Nu
     public string Valor => Dinheiro.Formatar(PrincipalCentavos);
     public string Pago => Dinheiro.Formatar(PagoCentavos);
     public string Estornado => Dinheiro.Formatar(EstornadoCentavos);
+    public long EmAbertoCentavos => Dinheiro.Centavos(PrincipalCentavos) - Dinheiro.Centavos(PagoCentavos) - Dinheiro.Centavos(EstornadoCentavos);
+    public string EmAberto => Dinheiro.Formatar(EmAbertoCentavos);
 }
 
 public sealed record Fatura(Guid Id, Guid CartaoId, DateOnly Fechamento, DateOnly Vencimento, string Situacao,

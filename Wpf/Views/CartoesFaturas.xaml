@@ -89,6 +89,7 @@
                         <DataGridTextColumn Header="Valor" Binding="{Binding Valor}" Width="110"/>
                         <DataGridTextColumn Header="Pago" Binding="{Binding Pago}" Width="110"/>
                         <DataGridTextColumn Header="Estornado" Binding="{Binding Estornado}" Width="110"/>
+                        <DataGridTextColumn Header="Em aberto" Binding="{Binding EmAberto}" Width="110"/>
                     </DataGrid.Columns>
                 </DataGrid>
 
@@ -109,6 +110,27 @@
                     <StackPanel><Label Content="Encargo (juros, multa, IOF)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=DescEnc}"/><TextBox x:Name="DescEnc" Text="{Binding DescricaoEncargo, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
                     <StackPanel Grid.Column="2"><Label Content="Valor (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=ValorEnc}"/><TextBox x:Name="ValorEnc" Text="{Binding ValorEncargo, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
                     <Button Grid.Column="4" Content="Lançar encargo" Style="{StaticResource BotaoSuave}" VerticalAlignment="Bottom" Command="{Binding EncargoCommand}"/>
+                </Grid>
+                <TextBlock Text="Item selecionado" Style="{StaticResource TituloSecao}" Margin="0,18,0,4"/>
+                <TextBlock Style="{StaticResource Legenda}" Margin="0,0,0,4"
+                           Text="Escolha um item na lista acima para estornar, mudar o valor das próximas parcelas ou cancelar o restante."/>
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel><Label Content="Motivo do estorno (devolução, cobrança indevida)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=MotivoEst}"/><TextBox x:Name="MotivoEst" Text="{Binding MotivoEstorno, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <StackPanel Grid.Column="2"><Label Content="Valor (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=ValorEst}"/><TextBox x:Name="ValorEst" Text="{Binding ValorEstorno, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <Button Grid.Column="4" Content="Estornar" Style="{StaticResource BotaoSuave}" VerticalAlignment="Bottom" Command="{Binding EstornarCommand}"/>
+                </Grid>
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel><Label Content="Novo valor por parcela (R$)" Style="{StaticResource Rotulo}" Target="{Binding ElementName=NovoValor}"/><TextBox x:Name="NovoValor" Text="{Binding NovoValorParcela, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <StackPanel Grid.Column="2"><Label Content="A partir da parcela" Style="{StaticResource Rotulo}" Target="{Binding ElementName=APartir}"/><TextBox x:Name="APartir" Text="{Binding APartirDaParcela, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                    <Button Grid.Column="4" Content="Mudar parcelas futuras" Style="{StaticResource BotaoSuave}" VerticalAlignment="Bottom" Command="{Binding EditarParcelasCommand}"/>
                 </Grid>
                 <Grid Margin="0,10,0,0">
                     <Grid.ColumnDefinitions>
